@@ -198,6 +198,19 @@
   function rotear() {
     const [, pag = 'visao', param] = (location.hash || '#/visao').split('/');
     const pagina = PAGINAS.find((p) => p.id === pag) ? pag : 'visao';
+    // Dentro de Conversas, trocar de conversa não redesenha a página: a lista fica como está e só o chat muda
+    if (pagina === 'conversas' && estado.paginaAtual === 'conversas' && $('#conversas')) {
+      if (param) abrirConversa(param);
+      else {
+        estado.leadAtual = null;
+        $('#conversas').classList.remove('chat-aberto');
+        $$('.lead').forEach((el) => el.classList.remove('ativo'));
+        $('#chat').innerHTML = CHAT_VAZIO();
+        $('#chat').dataset.lead = '';
+      }
+      return;
+    }
+    estado.paginaAtual = pagina;
     $$('[data-p]').forEach((a) => a.classList.toggle('ativo', a.dataset.p === pagina));
     clearInterval(estado.timer);
     $('#pagina').className = 'pagina pagina--' + pagina;
@@ -282,6 +295,7 @@
     sem_resposta: 'Pararam de responder mesmo depois dos follow-ups automáticos.', perdido: 'Disseram que não têm interesse.',
   };
   const FILTROS = [['todos', 'Todos'], ['em_conversa', 'Em conversa'], ['solicitado', 'Aguardando'], ['agendado', 'Confirmados'], ['pediu_humano', 'Humano'], ['compareceu', 'Compareceram'], ['sem_resposta', 'Sem resposta'], ['perdido', 'Sem interesse']];
+  const CHAT_VAZIO = () => `<div class="chat__vazio"><div>${ic('conversas')}<p>Selecione uma conversa para ver as mensagens.</p></div></div>`;
   async function paginaConversas(leadId) {
     $('#pagina').innerHTML = `
       <div class="conversas ${leadId ? 'chat-aberto' : ''}" id="conversas">
@@ -292,7 +306,7 @@
           </div>
           <div class="lista-leads" id="lista-leads"><div class="carregando"></div></div>
         </section>
-        <section class="cartao painel chat" id="chat"><div class="chat__vazio"><div>${ic('conversas')}<p>Selecione uma conversa para ver as mensagens.</p></div></div></section>
+        <section class="cartao painel chat" id="chat">${CHAT_VAZIO()}</section>
         <div class="gaveta__fundo" id="gaveta-fundo"></div>
         <aside class="cartao painel detalhes" id="detalhes" aria-label="Dados do lead"></aside>
       </div>`;
@@ -340,10 +354,15 @@
     estado.leadAtual = id;
     $('#conversas').classList.add('chat-aberto');
     $$('.lead').forEach((el) => el.classList.toggle('ativo', el.dataset.id === id));
+    // ao trocar de conversa, o chat atual fica levemente apagado só até a nova chegar (sem tela de carregando)
+    const trocando = !silencioso && $('#chat').dataset.lead !== id;
+    if (trocando) $('#chat').classList.add('chat--trocando');
     let lead, msgs, ags;
     try { [lead, msgs, ags] = await Promise.all([API.lead(sb, id), API.mensagens(sb, id), API.agendamentosDoLead(sb, id)]); }
-    catch (e) { if (!silencioso) avisar('Erro ao abrir conversa: ' + e.message, 'erro'); return; }
-    if (!lead || estado.leadAtual !== id || !$('#chat')) return; // saiu da página enquanto carregava
+    catch (e) { $('#chat') && $('#chat').classList.remove('chat--trocando'); if (!silencioso) avisar('Erro ao abrir conversa: ' + e.message, 'erro'); return; }
+    if (!lead || estado.leadAtual !== id || !$('#chat')) return; // saiu da página ou trocou de conversa enquanto carregava
+    $('#chat').classList.remove('chat--trocando');
+    $('#chat').dataset.lead = id;
     const caixa = $('#mensagens');
     const assinatura = msgs.length + '|' + lead.status + '|' + lead.ia_ativa + '|' + ags.map((a) => a.status).join();
     if (silencioso && caixa && caixa.dataset.assinatura === assinatura) return;
