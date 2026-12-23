@@ -4,6 +4,8 @@
 window.CT_CONFIG = {
   supabaseUrl: 'https://qfknhsbzjspqmwwqlklt.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFma25oc2J6anNwcW13d3Fsa2x0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxMzQ4NjIsImV4cCI6MjExMDcxMDg2Mn0.l30bZWgXkNcRmgyi6J45dO6PNuaEVFt10l9KITPfFRI',
+  // envio de mensagens escritas pela equipe (exige login; o servidor confere a janela de 24h)
+  enviarUrl: 'https://n8n.omniautomacoes.com.br/webhook/ct-orange-painel-enviar',
   fuso: 'America/Sao_Paulo',
   // custo do modelo de IA (US$ por milhão de tokens) — usado na estimativa de custo
   custoEntrada: 0.10,

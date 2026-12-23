@@ -44,11 +44,26 @@
 
     // ---------- conversas ----------
     leads: (sb) => ok(sb.from('leads').select('*').order('updated_at', { ascending: false }).limit(1000)),
-    ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,tipo,conteudo,created_at').order('id', { ascending: false }).limit(600)),
+    ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,autor,tipo,conteudo,created_at').order('id', { ascending: false }).limit(600)),
     lead: async (sb, id) => (await ok(sb.from('leads').select('*').eq('id', id)))[0],
     mensagens: (sb, leadId) => ok(sb.from('mensagens').select('id,direcao,autor,tipo,conteudo,status_envio,erro,created_at').eq('lead_id', leadId).order('id')),
     agendamentosDoLead: (sb, leadId) => ok(sb.from('agendamentos').select('id,data_hora,status,created_at').eq('lead_id', leadId).order('created_at', { ascending: false })),
     atualizarLead: (sb, id, campos) => ok(sb.from('leads').update(campos).eq('id', id).select('id')),
+
+    // mensagem escrita pela equipe: passa pelo N8N, que confere o login e a janela de 24h antes de enviar
+    enviarMensagem: async (sb, leadId, texto) => {
+      const { data } = await sb.auth.getSession();
+      if (!data.session) throw new Error('Entre no painel novamente para enviar mensagens.');
+      let r;
+      try {
+        r = await fetch(g.CT_CONFIG.enviarUrl, { method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session.access_token },
+          body: JSON.stringify({ lead_id: leadId, texto }) });
+      } catch { throw new Error('Sem resposta do servidor. Confira na conversa se a mensagem saiu antes de enviar de novo.'); }
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) { const e = new Error(j.motivo || 'Não foi possível enviar a mensagem.'); e.codigo = j.codigo; throw e; }
+      return j;
+    },
 
     // ---------- agendamentos ----------
     agendamentos: (sb, filtro) => {

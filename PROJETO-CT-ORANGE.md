@@ -27,6 +27,7 @@ Painel do cliente: leads, conversas, agendamentos, base de conhecimento e config
 | Enviar mensagem | `🟢CT Orange \| WhatsApp - Enviar Mensagem` (`6naJpuS8tloL0U5X`) |
 | Notificar equipe | `🟢CT Orange \| Operação - Notificar Equipe` (`uhe9CrSfyMSXSwST`) |
 | Lembretes e follow-ups | `🟢CT Orange \| Comercial - Lembretes e Follow-ups` (`7oZ4qpZxP8pj7XTt`) |
+| Resposta da equipe pelo painel | `🟢CT Orange \| Painel - Enviar Mensagem da Equipe` (`GKdKYrQyGcMQ3RoL`, script `codigo/build_envio_humano.js`). O banco confere login e janela de 24h (`preparar_envio_humano`) e pausa a IA na conversa; ela só volta em "Reativar IA" |
 | Painel de atendimento | **https://ct-orange.vercel.app** (Vercel, publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`) |
 | Painel antigo (desativado em 23/12/2026) | workflow `Suw3pepDQKBUGX9l` no N8N, inativo |
 | Prévia temporária do painel (desativada) | workflow `na2Pufw9EpyG1lg0`, inativo |
@@ -96,5 +97,5 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 ## 7. Limitações conhecidas
 
 - O painel antigo (servido pelo N8N) não guarda o login ao recarregar; o painel novo, hospedado no subdomínio, guarda.
-- Ainda não há resposta manual pelo painel (o humano assume pelo contato da recepção). Dá para adicionar depois.
+- A equipe responde só com texto pelo painel (sem áudio, foto ou arquivo) e só até 24h depois da última mensagem do lead (regra do WhatsApp). Fora disso, o envio é bloqueado.
 - Dados de teste (telefones `5500000000…`) continuam no banco e no bucket `testes` do Supabase. Apagar antes de entrar em produção.

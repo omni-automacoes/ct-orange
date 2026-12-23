@@ -73,6 +73,8 @@
     lixo: '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
     painelDir: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    enviar: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+    cadeado: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     robo: '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/>',
   };
   const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n] || ''}</svg>`;
@@ -136,6 +138,7 @@
   const estado = {
     cfg: {}, periodo: ler('periodo', 7), filtroLead: 'todos', busca: '', leads: [], ultimas: {},
     leadAtual: null, filtroAgenda: 'proximos', base: [], baseAtual: null, timer: null, mostrarDetalhes: false,
+    rascunhos: {}, enviando: null, timerChat: null,
   };
   const PAGINAS = [
     { id: 'visao', nome: 'Visão geral', curto: 'Início', icone: 'painel' },
@@ -212,7 +215,7 @@
     }
     estado.paginaAtual = pagina;
     $$('[data-p]').forEach((a) => a.classList.toggle('ativo', a.dataset.p === pagina));
-    clearInterval(estado.timer);
+    clearInterval(estado.timer); clearInterval(estado.timerChat);
     $('#pagina').className = 'pagina pagina--' + pagina;
     ({ visao: paginaVisao, conversas: () => paginaConversas(param), agenda: paginaAgenda, base: paginaBase, config: paginaConfig })[pagina]();
     window.scrollTo(0, 0);
@@ -317,6 +320,7 @@
     await carregarLeads();
     if (leadId) abrirConversa(leadId);
     estado.timer = setInterval(async () => { await carregarLeads(); if (estado.leadAtual) abrirConversa(estado.leadAtual, true); }, CFG.atualizarACada);
+    estado.timerChat = setInterval(() => { if (estado.leadAtual && !document.hidden && !estado.enviando) abrirConversa(estado.leadAtual, true); }, 6000);
   }
   async function carregarLeads() {
     try {
@@ -338,7 +342,7 @@
       .sort((x, y) => new Date((estado.ultimas[y.id] || {}).created_at || y.updated_at) - new Date((estado.ultimas[x.id] || {}).created_at || x.updated_at));
     lista.innerHTML = vis.length ? vis.map((l) => {
       const u = estado.ultimas[l.id];
-      const previa = u ? (u.direcao === 'saida' ? 'IA: ' : '') + (u.conteudo || '[mídia]') : 'Sem mensagens';
+      const previa = u ? (u.direcao === 'saida' ? (u.autor === 'humano' ? 'Equipe: ' : 'IA: ') : '') + (u.conteudo || '[mídia]') : 'Sem mensagens';
       return `<button type="button" class="lead ${l.id === estado.leadAtual ? 'ativo' : ''}" data-id="${l.id}">
         <span class="avatar ${l.status === 'agendado' ? 'avatar--laranja' : ''}">${esc(iniciais(l))}</span>
         <span class="lead__corpo">
@@ -357,15 +361,17 @@
     // ao trocar de conversa, o chat atual fica levemente apagado só até a nova chegar (sem tela de carregando)
     const trocando = !silencioso && $('#chat').dataset.lead !== id;
     if (trocando) $('#chat').classList.add('chat--trocando');
+    const seq = estado.seqChat = (estado.seqChat || 0) + 1;
     let lead, msgs, ags;
     try { [lead, msgs, ags] = await Promise.all([API.lead(sb, id), API.mensagens(sb, id), API.agendamentosDoLead(sb, id)]); }
     catch (e) { $('#chat') && $('#chat').classList.remove('chat--trocando'); if (!silencioso) avisar('Erro ao abrir conversa: ' + e.message, 'erro'); return; }
+    if (silencioso && seq !== estado.seqChat) return; // já houve uma atualização mais nova
     if (!lead || estado.leadAtual !== id || !$('#chat')) return; // saiu da página ou trocou de conversa enquanto carregava
     $('#chat').classList.remove('chat--trocando');
     $('#chat').dataset.lead = id;
     const caixa = $('#mensagens');
-    const assinatura = msgs.length + '|' + lead.status + '|' + lead.ia_ativa + '|' + ags.map((a) => a.status).join();
-    if (silencioso && caixa && caixa.dataset.assinatura === assinatura) return;
+    const assinatura = msgs.length + '|' + lead.status + '|' + lead.ia_ativa + '|' + ags.map((a) => a.status).join() + '|' + (msgs.length ? msgs[msgs.length - 1].id : '') + '|' + (restanteJanela(lead) > 0);
+    if (silencioso && caixa && caixa.dataset.assinatura === assinatura) { atualizarPrazo(lead); return; }
     const noFim = !caixa || caixa.scrollTop + caixa.clientHeight >= caixa.scrollHeight - 40;
     const tags = { lembrete: 'Lembrete automático', followup: 'Follow-up automático', posvisita: 'Pós-visita automático' };
     let dia = '', html = '';
@@ -374,16 +380,19 @@
       if (k !== dia) { html += `<div class="separador-dia">${esc(fmtDiaLongo(m.created_at))}</div>`; dia = k; }
       const ent = m.direcao === 'entrada';
       const tag = ent ? ({ audio: 'Áudio transcrito', imagem: 'Imagem', figurinha: 'Figurinha', video: 'Vídeo', documento: 'Documento', localizacao: 'Localização', reacao: 'Reação' }[m.tipo] || '')
-        : (tags[m.tipo] || (m.autor === 'ia' ? 'Assistente Virtual' : 'Sistema'));
+        : (tags[m.tipo] || ({ ia: 'Assistente Virtual', humano: 'Equipe' }[m.autor] || 'Sistema'));
       const texto = (m.conteudo || '[sem conteúdo]')
         .replace(/^\[áudio transcrito\]:\s*/i, '')
         .replace(/^\[imagem enviada pelo lead:\s*([\s\S]*?)\]\s*/i, '$1\n')
         .replace(/\[legenda da imagem\]:\s*/i, 'Legenda: ')
         .trim();
       const meta = ent ? '' : (m.status_envio === 'erro' ? '<span class="erro">não entregue</span>' : m.status_envio === 'simulado' ? '<span>simulado</span>' : '');
-      html += `<div class="bolha ${ent ? 'bolha--lead' : 'bolha--ia'} ${!ent && m.autor !== 'ia' ? 'bolha--sistema' : ''}">${tag ? `<span class="bolha__tag">${esc(tag)}</span>` : ''}${esc(texto)}<div class="bolha__meta">${meta}<span>${fmtHora(m.created_at)}</span></div></div>`;
+      html += `<div class="bolha ${ent ? 'bolha--lead' : 'bolha--ia'} ${ent || m.autor === 'ia' ? '' : m.autor === 'humano' ? 'bolha--humano' : 'bolha--sistema'}">${tag ? `<span class="bolha__tag">${esc(tag)}</span>` : ''}${esc(texto)}<div class="bolha__meta">${meta}<span>${fmtHora(m.created_at)}</span></div></div>`;
     }
     const agAtivo = ags.find((a) => ['solicitado', 'agendado'].includes(a.status));
+    // guarda o que a equipe estava digitando, para uma mensagem nova não apagar
+    const campoAntes = $('#msg-texto');
+    const foco = campoAntes && document.activeElement === campoAntes ? [campoAntes.selectionStart, campoAntes.selectionEnd] : null;
     $('#chat').innerHTML = `
       <div class="chat__topo">
         <button class="botao botao--fantasma botao--icone chat__voltar" type="button" id="bt-voltar" aria-label="Voltar">${ic('voltar')}</button>
@@ -395,14 +404,71 @@
         <button class="botao botao--fantasma botao--pequeno chat__detalhes" type="button" id="bt-detalhes" aria-label="Dados do lead" aria-expanded="${estado.mostrarDetalhes}"${dica('Ver os dados do lead, mudar o status e pausar ou reativar a Assistente Virtual.')}>${ic('painelDir')}<span>Dados do lead</span></button>
       </div>
       <div class="mensagens" id="mensagens" data-assinatura="${esc(assinatura)}">${html || '<div class="vazio">Sem mensagens.</div>'}</div>
-      <div class="chat__rodape">${ic('robo')}<span>${lead.ia_ativa ? 'A Assistente Virtual está respondendo este lead automaticamente.' : 'IA pausada para este lead: ela não vai responder até ser reativada.'}</span></div>`;
+      <div class="compositor" id="compositor">${htmlCompositor(lead)}</div>`;
     // sempre abre na última mensagem (como no WhatsApp); na atualização automática só desce se já estava no fim
     const cx = $('#mensagens'); const descer = () => { cx.scrollTop = cx.scrollHeight; };
     if (!silencioso || noFim) { descer(); requestAnimationFrame(descer); }
     $('#bt-voltar').onclick = () => { estado.leadAtual = null; location.hash = '#/conversas'; };
     $('#bt-detalhes').onclick = () => alternarDetalhes(!estado.mostrarDetalhes);
+    ligarCompositor(lead, foco);
     desenharDetalhes(lead, ags);
   }
+  // ---------- resposta da equipe ----------
+  // o WhatsApp só aceita texto livre até 24h depois da última mensagem do lead
+  const restanteJanela = (lead) => (lead.ultima_msg_lead_em ? new Date(lead.ultima_msg_lead_em).getTime() + 86400000 - Date.now() : 0);
+  const textoPrazo = (ms) => { const min = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(min / 60); return h ? h + 'h' + (min % 60 ? String(min % 60).padStart(2, '0') : '') : min + ' min'; };
+  function htmlCompositor(lead) {
+    const ms = restanteJanela(lead), nome = esc(nomeLead(lead));
+    const ia = lead.ia_ativa
+      ? `<span class="compositor__ia">${ic('robo')}<span>${ms > 0 ? 'A Assistente Virtual está atendendo. Se você enviar uma mensagem, ela pausa nesta conversa.' : 'A Assistente Virtual atende quando o lead escrever.'}</span></span>`
+      : `<span class="compositor__ia compositor__ia--pausada">${ic('robo')}<span>IA pausada: a equipe está atendendo.</span><button class="link-acao" type="button" id="bt-reativar-ia"${dica('A Assistente Virtual volta a responder este lead a partir da próxima mensagem dele.')}>Reativar IA</button></span>`;
+    if (ms <= 0) {
+      return `<div class="compositor__bloqueio" role="status">${ic('cadeado')}<div><strong>Envio bloqueado pelo WhatsApp</strong><span>${lead.ultima_msg_lead_em ? 'Já passaram 24 horas da última mensagem de ' + nome + '.' : nome + ' ainda não enviou mensagem.'} Agora só modelos aprovados podem ser enviados. O campo libera assim que o lead responder.</span></div></div>
+        <div class="compositor__linha">${ia}</div>`;
+    }
+    return `<form class="compositor__form" id="form-msg">
+        <textarea class="campo__area compositor__texto" id="msg-texto" rows="1" maxlength="4096" placeholder="Escreva para ${nome}" aria-label="Mensagem para ${nome}"></textarea>
+        <button class="botao botao--primario compositor__enviar" type="submit" id="bt-enviar" aria-label="Enviar mensagem">${ic('enviar')}<span>Enviar</span></button>
+      </form>
+      <div class="compositor__linha">${ia}<span class="compositor__prazo ${ms < 7200000 ? 'compositor__prazo--curto' : ''}" id="msg-prazo"${dica('O WhatsApp permite texto livre até 24 horas depois da última mensagem do lead. Se ele escrever de novo, o prazo recomeça.')}>Pode responder por mais ${textoPrazo(ms)}</span></div>`;
+  }
+  function atualizarPrazo(lead) {
+    const p = $('#msg-prazo'); if (!p) return;
+    const ms = restanteJanela(lead);
+    p.textContent = 'Pode responder por mais ' + textoPrazo(ms); p.classList.toggle('compositor__prazo--curto', ms < 7200000);
+  }
+  function ligarCompositor(lead, foco) {
+    const reativar = $('#bt-reativar-ia');
+    if (reativar) reativar.onclick = async () => {
+      reativar.disabled = true;
+      try { await tentar(() => API.atualizarLead(sb, lead.id, { ia_ativa: true }), 'Assistente reativada para este lead'); await abrirConversa(lead.id); carregarLeads(); }
+      catch { reativar.disabled = false; }
+    };
+    const form = $('#form-msg'); if (!form) return;
+    const campo = $('#msg-texto'), botao = $('#bt-enviar');
+    const ajustar = () => { campo.style.height = 'auto'; campo.style.height = Math.min(campo.scrollHeight + 2, 140) + 'px'; botao.disabled = !campo.value.trim() || estado.enviando === lead.id; };
+    campo.value = estado.rascunhos[lead.id] || '';
+    campo.disabled = estado.enviando === lead.id;
+    if (foco) { campo.focus({ preventScroll: true }); campo.setSelectionRange(foco[0], foco[1]); }
+    ajustar();
+    campo.oninput = () => { estado.rascunhos[lead.id] = campo.value; ajustar(); };
+    // computador: Enter envia e Shift+Enter quebra linha; no celular, Enter quebra linha
+    campo.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) { e.preventDefault(); form.requestSubmit(); } };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const texto = campo.value.trim();
+      if (!texto || estado.enviando) return;
+      estado.enviando = lead.id; campo.disabled = true; ajustar(); botao.querySelector('span').textContent = 'Enviando';
+      let enviada = false;
+      try { await API.enviarMensagem(sb, lead.id, texto); enviada = true; }
+      catch (erro) { if (erro.codigo === 'falha_whatsapp') enviada = true; avisar(erro.message, 'erro'); }
+      estado.enviando = null; campo.disabled = false; botao.querySelector('span').textContent = 'Enviar'; ajustar();
+      if (enviada) delete estado.rascunhos[lead.id]; // registrada na conversa (entregue ou marcada como não entregue)
+      if (estado.leadAtual === lead.id) { await abrirConversa(lead.id); const c = $('#msg-texto'); if (c) c.focus({ preventScroll: true }); }
+      carregarLeads();
+    };
+  }
+
   function alternarDetalhes(abrir) {
     estado.mostrarDetalhes = abrir;
     const c = $('#conversas'); if (!c) return;
