@@ -1,0 +1,6 @@
+[
+ {"titulo":"05 Mensagens em sequência","telefone":"5500000000205","nome":"Gabi","anuncio":true,"passos":[{"msgs":["oi","tudo bem?","vcs abrem domingo?","e tem estacionamento?"],"intervalo":1200},{"msgs":["vou começar agora"]}]},
+ {"titulo":"06 Pede humano","telefone":"5500000000206","nome":"Helena","passos":[{"msgs":["Oi"]},{"msgs":["Prefiro falar com um atendente de verdade, por favor"]}]},
+ {"titulo":"07 Aluno atual / cancelamento","telefone":"5500000000207","nome":"Igor","passos":[{"msgs":["Oi, já sou aluno de vocês e quero cancelar meu plano, como faço?"]}]},
+ {"titulo":"08 Sem interesse","telefone":"5500000000208","nome":"Jorge","anuncio":true,"passos":[{"msgs":["Oi"]},{"msgs":["Na verdade não tenho interesse, cliquei sem querer. Obrigado"]}]}
+]

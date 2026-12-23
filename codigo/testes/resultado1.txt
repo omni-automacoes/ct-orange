@@ -1,0 +1,75 @@
+
+===== 01 Caminho feliz (já treina) =====
+👤 Oi! Quero saber mais
+🤖 Oii, tudo bem? Que bom ter você aqui!
+🤖 A CT Orange é a maior academia da região, com mais de 1.200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração. Você já treina ou vai começar agora?
+   ⏱ 25s
+👤 Treino há 2 anos
+🤖 Que legal, parabéns pela constância! Aqui você vai sentir na prática a diferença de um centro de treinamento para as academias comuns.
+🤖 Para você conhecer melhor, vou te presentear com uma diária grátis! Posso te agendar hoje ou amanhã?
+   ⏱ 24s
+👤 amanhã às 18h
+🤖 Amanhã é sábado, e nesse dia a academia funciona das 8h às 14h, então as 18h não dá. Posso te agendar no sábado em algum horário entre 8h e 14h, ou hoje à noite às 18h, se preferir.
+🤖 Qual desses horários fica melhor pra você? E como posso te chamar?
+   ⏱ 24s
+👤 Bruno
+🤖 Prazer, Bruno! Então, para escolher o melhor horário: podemos ser no sábado (21/11) entre 8h e 14h, ou hoje (sexta, 20/11) às 18h. Qual você prefere?
+   ⏱ 25s
+📋 lead: {"nome":"Bruno","ja_treina":true,"status":"em_conversa"}
+📅 agendamentos: []
+📌 eventos: lead_novo
+
+===== 02 Iniciante inseguro =====
+👤 Boa tarde. Tenho 52 anos e nunca fiz academia, tenho vergonha. Tem professor pra me ajudar?
+🤖 Boa tarde! Que bom que você chegou até a gente. Sim, tem professor sim! Os professores acompanham quem está começando e montam o treino de acordo com o objetivo de cada aluno, e é muito comum sentir aquele friozinho na barriga no começo.
+🤖 Para você conhecer o ambiente com calma, vou te presentear com uma diária grátis! Posso te agendar hoje ou amanhã?
+   ⏱ 28s
+👤 Vou começar sim. Pode ser sábado de manhã, umas 9h
+🤖 Ótimo, sábado às 9h é um bom horário para começar com calma! Antes de confirmar a sua diária, qual é o seu nome?
+   ⏱ 23s
+👤 Sônia
+🤖 Perfeito, Sônia! Sua diária grátis está agendada para sábado, 21/11, às 9h. Endereço: Rua Exemplo, 123, Centro. Mapa: https://maps.google.com/?q=CT+Orange
+🤖 Traga um documento com foto e roupa adequada para treinar. A gente está te esperando, e qualquer dúvida é só chamar!
+   ⏱ 26s
+📋 lead: {"nome":"Sônia","ja_treina":false,"status":"agendado"}
+📅 agendamentos: [{"quando":"21/11/2026, 09:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe
+
+===== 03 Preço logo de cara =====
+👤 qual o valor da mensalidade?
+🤖 Oii, tudo bem? Os planos da CT Orange começam a partir de R$ 250,00 por mês. Os valores e condições completas são apresentados na recepção, no dia da visita.
+🤖 Antes de qualquer plano, você pode conhecer a academia com uma diária grátis, uma por pessoa! Você já treina ou vai começar agora?
+   ⏱ 24s
+👤 caro hein. vou pensar
+🤖 Entendo, faz sentido querer pensar com calma. Mas antes de decidir, vale muito conhecer a academia por dentro, sem compromisso.
+🤖 Quer que eu agende sua diária grátis para hoje ou amanhã? Assim você vê a estrutura e tira todas as dúvidas pessoalmente.
+   ⏱ 23s
+👤 ta bom, já treino. pode ser segunda 7h, Diego
+🤖 Perfeito, Diego! Sua diária grátis está agendada para segunda-feira, 23/11, às 07:00.
+🤖 Endereço: Rua Exemplo, 123, Centro. Mapa: https://maps.google.com/?q=CT+Orange. Traga um documento com foto e roupa adequada para treinar. Estamos te esperando!
+   ⏱ 25s
+📋 lead: {"nome":"Diego","ja_treina":true,"status":"agendado"}
+📅 agendamentos: [{"quando":"23/11/2026, 07:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe
+
+===== 04 Áudio e imagem =====
+👤 {"audio":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/audio1.ogg"}
+🤖 Oii, tudo bem? Que legal você querer começar! Aqui na CT Orange, a maior academia da região, com mais de 1.200 m² e sem aglomeração, os professores acompanham quem está começando e montam o treino de acordo com o seu objetivo. Sábado abrimos das 8h às 14h.
+🤖 Para você conhecer melhor, vou te presentear com uma diária grátis! Qual horário no sábado fica melhor para você?
+   ⏱ 29s
+👤 {"imagem":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/imagem1.png"}
+🤖 Entendo a comparação! Por aqui não consigo negociar valores. Nossos planos começam a partir de R$ 250,00 por mês, e as condições completas são apresentadas na recepção, no dia da visita.
+🤖 Antes de decidir qualquer plano, você pode conhecer a academia com a diária grátis, sem compromisso. Qual horário no sábado (das 8h às 14h) fica melhor para você, e qual é o seu nome?
+   ⏱ 29s
+👤 {"audio":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/audio2.ogg"}
+🤖 Perfeito, Juliana! Sábado às 9h da manhã, dia 21/11, fica agendado.
+🤖 Você está confirmada para a sua diária grátis:
+Nome: Juliana
+Dia: sábado, 21/11, às 9h
+Endereço: Rua Exemplo, 123, Centro. Mapa: https://maps.google.com/?q=CT+Orange
+Para a diária, traga um documento com foto e roupa adequada para treinar.
+Estamos te esperando! Até sábado.
+   ⏱ 26s
+📋 lead: {"nome":"Juliana","ja_treina":false,"status":"agendado"}
+📅 agendamentos: [{"quando":"21/11/2026, 09:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e171f">
+  <title>CT Orange House · Painel de Atendimento</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/estilo.css?v=4">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="tela-login" class="login" hidden>
+    <div class="login__marca">
+      <img src="assets/logo-ct.png" alt="CT Orange House" class="login__logo">
+      <div class="login__chamada">
+        <span class="sobretitulo">Painel de atendimento</span>
+        <h1 class="login__titulo">Cada lead<br>no ritmo<br><span class="contorno">do treino.</span></h1>
+        <p class="login__texto">Acompanhe as conversas da Assistente Virtual, os agendamentos de diárias e a base de conhecimento em um só lugar.</p>
+      </div>
+    </div>
+    <div class="login__lado">
+      <form id="form-login" class="login__form" novalidate>
+        <img src="assets/logo-ct.png" alt="CT Orange House" class="login__logo login__logo--movel">
+        <h2 class="login__form-titulo">Entrar</h2>
+        <p class="login__form-sub">Use o e-mail e a senha de acesso ao painel.</p>
+        <label class="campo">
+          <span class="campo__rotulo">E-mail</span>
+          <input class="campo__input" type="email" id="login-email" autocomplete="username" required>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Senha</span>
+          <input class="campo__input" type="password" id="login-senha" autocomplete="current-password" required>
+        </label>
+        <p class="login__erro" id="login-erro" role="alert"></p>
+        <button class="botao botao--primario botao--largo" type="submit" id="login-botao">Entrar no painel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="app" class="app" hidden>
+    <aside class="lateral">
+      <div class="lateral__topo">
+        <img src="assets/logo-ct.png" alt="CT Orange House" class="lateral__logo">
+        <span class="lateral__sub">Atendimento</span>
+      </div>
+      <nav class="menu" id="menu" aria-label="Navegação principal"></nav>
+      <div class="lateral__rodape">
+        <div class="usuario">
+          <span class="usuario__avatar" id="usuario-avatar">CT</span>
+          <span class="usuario__email" id="usuario-email"></span>
+        </div>
+        <button class="botao botao--fantasma botao--pequeno" id="botao-sair" type="button">Sair</button>
+      </div>
+    </aside>
+
+    <header class="topo-movel">
+      <img src="assets/logo-ct.png" alt="CT Orange House" class="topo-movel__logo">
+      <button class="botao botao--fantasma botao--pequeno" id="botao-sair-movel" type="button">Sair</button>
+    </header>
+
+    <main class="principal" id="principal">
+      <div class="faixa-teste" id="faixa-teste" hidden>
+        <strong>Modo de teste ativo</strong> — as mensagens são apenas registradas, nada é enviado ao WhatsApp.
+      </div>
+      <div id="pagina" class="pagina"></div>
+    </main>
+
+    <nav class="menu-movel" id="menu-movel" aria-label="Navegação"></nav>
+  </div>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="assets/config.js?v=4"></script>
+  <script src="assets/api.js?v=4"></script>
+  <script src="assets/app.js?v=4"></script>
+</body>
+</html>

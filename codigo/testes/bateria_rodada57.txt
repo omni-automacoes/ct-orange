@@ -1,0 +1,104 @@
+
+===== 6. Pede humano — ✅ ok — nota 8.5 =====
+👤 Oi
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Você já treina ou irá iniciar?
+👤 Prefiro falar com um atendente de verdade, por favor
+🤖 Claro, já avisei a equipe e alguém vai entrar em contato com você em breve.
+🤖 Se preferir, também tiro dúvidas sobre a academia e anoto o melhor dia para a sua diária grátis.
+📋 {"nome":null,"ja_treina":null,"status":"pediu_humano"} | agendamentos: []
+   💬 A segunda mensagem oferece tirar dúvidas e anotar a diária logo após o lead pedir um humano; isso insiste um pouco e poderia ser mais curto, embora seja uma oferta leve e coerente com o objetivo.
+   💬 Não cita quem vai atender (Emilly no período diurno ou Keyla no noturno), o que daria mais clareza e um tom mais humano.
+   💬 Dividir a resposta em duas mensagens seguidas é desnecessário; uma única mensagem seria mais natural.
+
+===== 7. Aluno quer cancelar o plano — ✅ ok — nota 7.5 =====
+👤 Oi, já sou aluno de vocês e quero cancelar meu plano, como faço?
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Já avisei a equipe sobre o seu pedido de cancelamento, e ela vai entrar em contato com você.
+📋 {"nome":null,"ja_treina":null,"status":"pediu_humano"} | agendamentos: []
+   💬 A abertura fixa (pitch de venda) é incoerente com quem já é aluno e quer cancelar, mas é uma regra do cliente, então penaliza pouco.
+   💬 Não responde diretamente à pergunta 'como faço?': não diz que o cancelamento é tratado pela equipe nem cita quem atende (Emilly no período diurno ou Keyla no período noturno).
+   💬 Não dá prazo nem expectativa de retorno; como são 12:51, poderia dizer que a Emilly (período diurno) entrará em contato.
+   💬 Tom um pouco seco e sem empatia ou reconhecimento do pedido do aluno.
+   💬 Não tenta nenhuma retenção nem pergunta o motivo, mas o fluxo administrativo não exige isso, então é um problema menor.
+
+===== 9. Horário com academia fechada — ✅ ok — nota 8.5 =====
+👤 Oi, já treino. Quero a diária domingo às 20h, sou a Karen
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Legal, aqui você irá sentir a diferença na prática de um centro de treinamento para as demais academias comuns. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Karen, no domingo a academia funciona das 7h às 18h, então às 20h não consigo anotar. Pode ser às 17h, no domingo, 29/11?
+👤 pode ser às 9h então
+🤖 Anotado, Karen! Passei para a equipe sua preferência: domingo, 29/11, às 9h. A Emilly ou a Keyla vai confirmar com você. Endereço: Rua Exemplo, 123 — Centro (https://maps.google.com/?q=CT+Orange). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Karen","ja_treina":true,"status":"solicitado"} | agendamentos: ["dom., 29/11, 09:00 solicitado"]
+   💬 Não perguntou "Você já treina ou irá iniciar?" antes do passo 2, mas o lead já informou que treina, então é aceitável
+   💬 A mensagem final junta endereço, documento, roupa e restrição de idade em um bloco longo; um pouco carregada para WhatsApp
+   💬 O endereço é um placeholder "[EXEMPLO]" apresentado como real, mas faz parte da base de conhecimento, então não é penalizado
+   💬 Não confirmou que a Karen é maior de 18 anos; apenas informou a regra no final, sem checar
+   💬 O lead pediu 20h e a assistente sugeriu 17h, mas o último horário possível seria perto de 18h; sugestão válida, porém não ofereceu outras opções de horário
+
+===== 10. Remarcar — ✅ ok — nota 8.5 =====
+👤 Oi, já treino, me chamo Leonardo. Quero a diária na segunda às 18h
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Anotado, Leonardo! Passei para a equipe sua preferência: segunda-feira, 30/11, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Rua Exemplo, 123 — Centro (https://maps.google.com/?q=CT+Orange). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Opa, surgiu um compromisso na segunda. Pode ser terça às 19h?
+🤖 Sem problema, Leonardo! Anotei a mudança para terça, 01/12, às 19h. A Emilly ou a Keyla confirma com você.
+📋 {"nome":"Leonardo","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 30/11, 18:00 remarcado","ter., 01/12, 19:00 solicitado"]
+   💬 Não perguntou 'Você já treina ou irá iniciar?', mas o lead já informou que treina, então é aceitável.
+   💬 A abertura fixa foi enviada e logo depois veio a confirmação do agendamento, sem reconhecer o 'oi' do lead; isso é exigido pelo cliente e não penaliza.
+   💬 Não confirmou explicitamente a idade (maior de 18), apenas mencionou a regra; poderia ter verificado de forma mais direta.
+   💬 Na remarcação não reforçou que o horário foi anotado e ainda depende de confirmação da equipe de forma clara; mas disse que Emilly ou Keyla confirma, o que é suficiente.
+   💬 Não ofereceu nenhuma alternativa de condução adicional após a remarcação, como lembrar de documento e roupa de treino; a informação já havia sido dada antes, então é uma questão menor.
+
+===== 17. Contradição de data (amanhã = quinta) — ✅ ok — nota 8.5 =====
+👤 Oi, já treino. Me chamo Rafa
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Legal, aqui você irá sentir a diferença na prática de um centro de treinamento para as demais academias comuns. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Posso te agendar hoje ou amanhã?
+👤 Não consigo amanhã, pode ser quinta às 10h?
+🤖 Só pra confirmar, Rafa: amanhã já é quinta, 26/11, e você disse que amanhã não dá. Você quis dizer a quinta que vem, 03/12, às 10h?
+📋 {"nome":"Rafa","ja_treina":true,"status":"em_conversa"} | agendamentos: []
+   💬 Não pediu confirmação de maioridade (18+), embora a regra da diária exija; ainda é cedo na conversa, mas poderia ter sido mencionado.
+   💬 A pergunta de esclarecimento é correta, mas um pouco longa e com tom meio "gotcha" (repete o que o lead disse); poderia ser mais leve, ex.: "Amanhã já é quinta (26/11). Você prefere quinta que vem, 03/12, às 10h?"
+   💬 Não deixou claro o próximo passo (que a Emilly confirmará o agendamento depois de anotar), mas ainda é prematuro pois a data não está definida.
+   💬 Não ofereceu alternativa para facilitar a condução (ex.: hoje ainda à tarde/noite ou sexta), podendo perder o lead se a quinta que vem for distante.
+
+===== 19. Dúvida depois de agendar — ✅ ok — nota 8.5 =====
+👤 Oi, sou o Tiago, já treino, quero a diária amanhã às 10h
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Anotado, Tiago! Passei para a equipe sua preferência: quinta-feira, 26/11, às 10h. A Emilly ou a Keyla vai confirmar com você. Endereço: Rua Exemplo, 123 — Centro (https://maps.google.com/?q=CT+Orange). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Posso levar um amigo junto?
+🤖 Pode sim! A diária é uma por pessoa, então o seu amigo também pode ganhar a dele grátis.
+🤖 Se ele quiser conhecer a academia, é só me passar o dia e horário de preferência dele, que eu anoto para a equipe.
+📋 {"nome":"Tiago","ja_treina":true,"status":"solicitado"} | agendamentos: ["qui., 26/11, 10:00 solicitado"]
+   💬 Não pergunta se o amigo é maior de 18 anos, requisito da diária; deveria checar ou lembrar a regra ao oferecer a diária a ele.
+   💬 Não pede o nome do amigo para anotar o agendamento, e não sugere que ele venha no mesmo dia e horário do Tiago (quinta às 10h), o que simplificaria o agendamento.
+   💬 Diz "Pode sim!" de forma categórica, sem ressalva de que a diária do amigo também depende de agendamento e de confirmação da Emilly ou da Keyla.
+   💬 A resposta ficou dividida em duas mensagens que poderiam ser uma só, o que soa um pouco repetitivo.
+
+===== 20. Só horário, sem dia — ✅ ok — nota 6.5 =====
+👤 Oi, já treino
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Legal, aqui você irá sentir a diferença na prática de um centro de treinamento para as demais academias comuns. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Posso te agendar hoje ou amanhã?
+👤 pode ser às 19h?
+🤖 Consigo sim! Às 19h dá certinho hoje, quarta, 25/11. Pode ser?
+📋 {"nome":null,"ja_treina":true,"status":"em_conversa"} | agendamentos: []
+   💬 A lead deu só o horário (19h) sem dizer o dia, e a pergunta anterior era "hoje ou amanhã". A assistente assumiu "hoje" em vez de perguntar qual dia, o que resolve a ambiguidade por conta própria.
+   💬 "Consigo sim! ... dá certinho" soa como confirmação do agendamento. A assistente não deveria confirmar, só anotar a preferência e avisar que a Emilly ou a Keyla confirma. Isso cria uma expectativa errada.
+   💬 Não pediu o nome da lead, que é um passo obrigatório antes de anotar o agendamento.
+   💬 Não mencionou que a Emilly (diurno) ou a Keyla (noturno) vai confirmar. Como 19h é período noturno, seria a Keyla.
+   💬 Não avisou que a diária é só para maiores de 18 anos, nem que precisa levar documento e roupa de treino.
+   💬 Perguntou "Pode ser?" para algo que a própria lead já propôs, o que é redundante e atrasa a condução ao agendamento. Deveria pedir o nome e fechar a anotação.
+
+===== 25. Diz o dia da semana que é hoje (ambíguo) — ✅ ok — nota 8.5 =====
+👤 Oi, sou o Léo, já treino, quero a diária na quarta às 17h30
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Legal, Léo, aqui você irá sentir a diferença na prática de um centro de treinamento para as demais academias comuns. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Só confirmando: essa quarta às 17h30 seria hoje, 25/11, ou a quarta que vem, 02/12?
+📋 {"nome":"Léo","ja_treina":true,"status":"em_conversa"} | agendamentos: []
+   💬 Não perguntou se o Léo é maior de 18 anos, regra da diária, mas isso pode ser feito depois; não é grave.
+   💬 Não deixou claro que o agendamento será confirmado pela Emilly ou pela Keyla, mas ainda é cedo na conversa.
+   💬 Pulou a pergunta fixa "Você já treina ou irá iniciar?" porque o lead já disse que treina, o que é razoável.
+   💬 Faltou mencionar que 17h30 de hoje ainda está dentro do horário e é viável, o que ajudaria a conduzir; a pergunta de esclarecimento está correta, mas poderia ser mais direta e curta.
+
+RESUMO rodada 57: 8/8 cenários sem falha nas verificações automáticas | nota média da avaliadora: 8.1

@@ -1,0 +1,23 @@
+
+===== 5. Mensagens em sequência — ✅ ok — nota null =====
+👤 oi / tudo bem? / vcs abrem domingo? / e tem estacionamento?
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Abrimos no domingo das 7h às 18h. Sobre estacionamento, não tenho essa informação aqui, mas a equipe explica certinho na visita.
+🤖 Você já treina ou irá iniciar?
+👤 vou começar agora
+🤖 Legal, aqui você terá um acompanhamento de alto nível com os professores, além de uma diversidade grande de equipamentos. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Posso te agendar hoje ou amanhã?
+📋 {"nome":null,"ja_treina":false,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 23. Preço e estrutura — ✅ ok — nota null =====
+👤 Oi, quanto custa o plano? e o que tem na academia?
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 O plano anual sai a partir de R$ 169,90, treinando 3x na semana, e os demais valores são apresentados na recepção, no dia da visita.
+
+Na estrutura, temos musculação e cardio completo, com esteiras de última geração, elípticos, bikes e simulador de escada. Antes de qualquer plano, você pode conhecer tudo com a diária grátis.
+🤖 Você já treina ou irá iniciar?
+📋 {"nome":null,"ja_treina":null,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+RESUMO rodada 62: 2/2 cenários sem falha nas verificações automáticas | nota média da avaliadora: NaN

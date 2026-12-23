@@ -1,0 +1,31 @@
+PAINEL CT ORANGE HOUSE — COMO PUBLICAR
+=======================================
+
+1. No painel da hospedagem, crie o subdomínio (ex.: painel.seudominio.com.br).
+2. Envie TODO o conteúdo desta pasta para a pasta raiz do subdomínio, mantendo a estrutura:
+      index.html
+      assets/estilo.css
+      assets/app.js
+      assets/api.js
+      assets/config.js
+      assets/logo-ct.png
+      assets/favicon.png
+   (Este LEIA-ME não precisa ser enviado.)
+3. Ative o SSL (https) do subdomínio — o login exige https.
+4. Abra o endereço e entre com o mesmo e-mail e senha do painel atual.
+5. Envie o endereço novo para a Omni: ele é configurado no sistema para que os avisos enviados à equipe
+   abram direto a conversa do lead no painel (esse campo não aparece mais nas Configurações).
+
+Não precisa instalar nada: são arquivos estáticos (HTML, CSS e JavaScript).
+
+SEGURANÇA
+- A chave que está em assets/config.js é a chave PÚBLICA do Supabase. Ela pode ficar no site:
+  sem login, o banco não devolve nenhum dado (testado).
+- O cadastro público de usuários está desligado no Supabase: só entra quem tiver um usuário criado.
+- Para criar novos acessos: Supabase > Authentication > Users > Add user (marque "Auto Confirm User").
+
+ATUALIZAÇÕES
+- Visual: assets/estilo.css
+- Telas e comportamento: assets/app.js
+- Consultas ao banco: assets/api.js
+- Endereço do Supabase / atualização automática: assets/config.js

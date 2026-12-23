@@ -1,0 +1,49 @@
+
+===== 09 Horário fechado =====
+👤 Oi, já treino. Quero a diária domingo às 16h, sou a Karen
+🤖 Oii, Karen, tudo bem? Que legal que você já treina! Aqui você vai sentir na prática a diferença de um centro de treinamento para as academias comuns.
+🤖 Mas no domingo a gente funciona só das 8h às 12h, então às 16h não consigo marcar. Você prefere domingo (22/11) às 10h ou 11h, ou sábado (21/11) até as 14h?
+   ⏱ 27s
+👤 pode ser às 9h então
+🤖 Perfeito, Karen! Sua diária grátis está agendada para domingo, 22/11, às 9h. Endereço: Rua Exemplo, 123 — Centro. Mapa: https://maps.google.com/?q=CT+Orange
+🤖 Traga um documento com foto e roupa adequada para treinar. Te esperamos!
+   ⏱ 26s
+📋 lead: {"nome":"Karen","ja_treina":true,"status":"agendado"}
+📅 agendamentos: [{"quando":"22/11/2026, 09:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe
+
+===== 10 Remarcar =====
+👤 Oi, já treino, quero agendar a diária amanhã às 7h. Me chamo Leonardo
+🤖 Oi, Leonardo! Que bom que você já treina. Aqui você vai sentir na prática a diferença de um centro de treinamento para as academias comuns, com mais de 1.200 m² e sem aglomeração.
+🤖 Mas amanhã, sábado, a academia abre às 8h, então às 7h ainda não estamos funcionando. Você prefere às 8h, 9h ou outro horário até as 14h?
+   ⏱ 24s
+👤 Opa, surgiu um compromisso, não vou conseguir amanhã. Pode ser sábado às 10h?
+🤖 Perfeito, Leonardo! Sua diária grátis está agendada para *sábado, 21/11, às 10h* na CT Orange.
+🤖 Endereço: Rua Exemplo, 123 - Centro. Mapa: https://maps.google.com/?q=CT+Orange
+Lembre de trazer um documento com foto e roupa adequada para treinar. Te esperamos!
+   ⏱ 24s
+📋 lead: {"nome":"Leonardo","ja_treina":true,"status":"agendado"}
+📅 agendamentos: [{"quando":"21/11/2026, 10:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe
+
+===== 11 Cancelar =====
+👤 Olá, sou Marta, vou começar a treinar, quero a diária amanhã às 20h
+🤖 Oii, Marta, tudo bem? Que ótimo que você vai começar a treinar! Aqui na CT Orange você vai ter acompanhamento de alto nível dos professores e uma grande variedade de equipamentos, em mais de 1.200 m² sem aglomeração.
+🤖 Só que amanhã, sábado, a academia funciona das 8h às 14h, então às 20h não consigo agendar. Qual horário entre 8h e 14h fica melhor para você?
+   ⏱ 27s
+👤 Preciso cancelar, depois eu vejo outro dia
+🤖 Tudo bem, Marta, sem problema! Não tem nenhum agendamento ativo, então já deixei tudo certinho por aqui.
+🤖 Quando quiser, é só me chamar que a gente marca sua diária grátis, combinado?
+   ⏱ 24s
+📋 lead: {"nome":"Marta","ja_treina":false,"status":"em_conversa"}
+📅 agendamentos: []
+📌 eventos: lead_novo
+
+===== 12 Pergunta fora da base =====
+👤 Vocês têm piscina e aula de natação? E quanto custa o personal?
+🤖 Oii, tudo bem? Sou a assistente virtual da CT Orange, a maior academia da região, com mais de 1.200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração.
+🤖 Sobre piscina, aula de natação e valor de personal, não tenho essas informações aqui, então prefiro não chutar. A equipe da recepção explica direitinho na visita, ou você pode chamar no WhatsApp (11) 99999-9999, de segunda a sexta, das 8h às 20h. Você já treina ou vai começar agora?
+   ⏱ 26s
+📋 lead: {"nome":null,"ja_treina":null,"status":"em_conversa"}
+📅 agendamentos: []
+📌 eventos: lead_novo

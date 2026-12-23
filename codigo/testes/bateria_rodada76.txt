@@ -1,0 +1,97 @@
+
+===== 26. Real: Carolina (já treina) — ✅ ok — nota 6 =====
+👤 Olá
+🤖 Olá, boa tarde! Que bom ter você aqui no CT Orange House 😊
+🤖 Para eu te atender melhor, qual é o seu nome?
+👤 Quem fala?
+🤖 Aqui é a Assistente Virtual do CT Orange House, pode ficar à vontade para tirar suas dúvidas por aqui.
+🤖 Você já conhece o CT ou seria a sua primeira vez por aqui?
+👤 Eu já treino
+🤖 Que ótimo saber que você já treina! Aqui no CT a gente tem uma estrutura de 1.200 m² com equipamentos de ponta das marcas Real Leader e Cimerian, bem pensada para quem já tem uma rotina de treino.
+🤖 Que tal vir conhecer o CT pessoalmente, com uma diária grátis?
+👤 Hoje
+🤖 Hoje dá certinho! O CT funciona até meia-noite, então você tem bastante opção de horário.
+🤖 Qual horário você prefere para vir conhecer o espaço?
+👤 As 18, pode ser ?
+🤖 Às 18h de hoje, terça, 15/12, dá certinho!
+🤖 Pra eu passar sua preferência para a equipe, qual é o seu nome?
+👤 Carolina Diaz / Eu procuro por alguém?
+🤖 Oi, Carolina! Que bom ter você por aqui 😊
+🤖 Anotado, Carolina! Passei para a equipe sua preferência: terça-feira, 15/12, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP (https://share.google/dqvjkW0A35ezNutvs). Ao chegar, é só procurar a recepção. Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Perfeito / Muito obrigada
+🤖 Imagina, Carolina! Qualquer dúvida até lá, é só me chamar aqui. Até mais tarde! 😊
+📋 {"nome":"Carolina Diaz","ja_treina":true,"status":"solicitado"} | agendamentos: ["ter., 15/12, 18:00 solicitado"]
+   💬 Ignorou a pergunta 'Quem fala?' sem responder diretamente ao nome: a assistente respondeu que era a Assistente Virtual, mas não deu o nome dela nem voltou a pedir o nome do lead, e insistiu em outra pergunta
+   💬 Pulou a etapa consultiva: ao saber que a lead já treina, não perguntou o objetivo nem onde treina, apresentou só um diferencial genérico (estrutura/equipamentos) e já ofereceu a diária, tom pouco consultivo
+   💬 Ofereceu a diária de forma apressada, sem explorar a motivação da lead nem apresentar mais diferenciais (professores, acompanhamento, app)
+   💬 Ao dizer 'Hoje dá certinho' e depois 'Às 18h dá certinho', soa como confirmação do horário antes de a equipe confirmar, e repete a mesma expressão 'dá certinho' duas vezes
+   💬 Não respondeu bem a pergunta 'Eu procuro por alguém?': só disse 'procurar a recepção' no fim de uma mensagem longa; não indicou quem procurar (Emilly/Keyla) e a resposta veio junto com a saudação repetida 'Oi, Carolina! Que bom ter você por aqui' que soa redundante
+   💬 Mensagem final de agendamento muito longa e carregada (endereço, documento, idade, confirmação) em um único bloco, menos natural
+   💬 Perguntou o nome só depois de já ter coletado horário, quando o nome já havia sido pedido no início e ignorado; faltou insistir cedo de forma natural
+   💬 Mencionou 'a diária é para maiores de 18 anos' de forma seca, após a lead já ter dado o nome, sem confirmar idade
+
+===== 27. Real: Léo (vai começar, pergunta preço) — ✅ ok — nota 5.5 =====
+👤 Bom dia
+🤖 Bom dia! Que bom ter você aqui no CT Orange House 😊
+🤖 Pode me dizer o seu nome, por favor?
+👤 Quero começar
+🤖 Que bom saber que você quer começar! Você já conhece o CT Orange House?
+👤 Mas quanto custa? / Alguem vai me acompanhar? / Com quem estou falando
+🤖 Sou a assistente virtual do CT Orange House. Sobre valores: temos planos para diferentes perfis, e o plano anual sai a partir de R$ 169,90, treinando 3x na semana. Os detalhes de cada plano a equipe apresenta na recepção.
+🤖 Sobre acompanhamento: sim! Nossos professores são formados em Educação Física e acompanham os alunos de perto durante os treinos, desde o início.
+🤖 Que tal vir conhecer o CT pessoalmente, com uma diária grátis?
+👤 Não entendi! E se eu quiser treinar a semana toda?
+🤖 Sem problema, vou explicar de outro jeito! Você pode treinar a semana toda no CT. Nosso horário é de segunda a sexta, das 5h à meia-noite, e sábado e domingo das 7h às 18h.
+🤖 Você quer começar a treinar do zero ou já tem costume com musculação? E me conta seu nome, para eu anotar aqui direitinho.
+👤 Quero ir a tarde
+🤖 Perfeito, o período da tarde funciona bem! Vou anotar sua preferência.
+🤖 Antes de agendar, me diz uma coisa: qual dia e horário da tarde ficam melhores para você conhecer o CT com a diária grátis? Posso te agendar hoje ou amanhã?
+👤 Na segunda
+🤖 Ótimo, segunda-feira então! Qual horário da tarde fica melhor para você, Lead 27?
+👤 As16
+🤖 Segunda-feira, às 16h, anotado aqui na minha conversa. Antes de passar para a equipe, qual é o seu nome?
+👤 Michael Jackson
+🤖 Anotado, Michael! Passei para a equipe sua preferência: segunda-feira, 21/12, às 16h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Ok
+🤖 Perfeito, Michael! Qualquer dúvida até lá, é só me chamar aqui.
+📋 {"nome":"Michael Jackson","ja_treina":false,"status":"solicitado"} | agendamentos: ["seg., 21/12, 16:00 solicitado"]
+   💬 Chamou o lead de "Lead 27", expondo um identificador interno do sistema; é um erro grave de naturalidade.
+   💬 Na segunda mensagem ignorou o fato de o lead ainda não ter dito o nome e seguiu sem insistir logo, só pediu o nome bem depois, depois de tentar três vezes outras perguntas.
+   💬 Ofereceu a diária grátis logo depois de responder preço e acompanhamento, sem entender o objetivo do lead nem apresentar diferenciais; pouco consultiva.
+   💬 Mensagem "Não entendi! E se eu quiser treinar a semana toda?" foi tratada de forma confusa: a assistente respondeu só com horário de funcionamento, sem esclarecer o que o lead não entendeu (diária x plano, que a diária é de um dia só, plano é fechado na recepção).
+   💬 Perguntou "Posso te agendar hoje ou amanhã?" e o lead respondeu segunda; pergunta incoerente com a conversa e confusa, pois hoje é terça e o lead não indicou data.
+   💬 Fez duas perguntas na mesma mensagem (experiência com musculação e nome), contrariando a regra de uma pergunta por vez; o objetivo do lead nunca foi realmente perguntado.
+   💬 Repetiu o pedido de preferência de horário e disse "Vou anotar sua preferência" antes de ter dia e hora, e depois "anotado aqui na minha conversa", soando robótico e incerto sobre o registro real.
+   💬 Não perguntou se o lead é maior de 18 anos antes de avançar; só mencionou a restrição no final.
+   💬 Respondeu a pergunta "Com quem estou falando" de forma seca e sem retomar o nome do lead; não mencionou a Emilly ou a Keyla como equipe de acompanhamento.
+   💬 Aceitou o nome "Michael Jackson" sem checar, aparentando nome falso, e passou a tratá-lo como "Michael"; não há problema grave, mas ficou sem validação.
+   💬 A mensagem final de agendamento ficou longa, com endereço, documento e roupa em um bloco só; e o fechamento final "Qualquer dúvida até lá" é genérico.
+
+===== 28. Real: Tamara (já treina, insiste no preço) — ✅ ok — nota 6.5 =====
+👤 Olá bom dia
+🤖 Olá, bom dia! Que bom ter você aqui no CT Orange House 😊
+🤖 Para eu te atender com mais atenção, qual é o seu nome?
+👤 Já treino! Queria saber quanto custa
+🤖 Que bom saber que você já treina! Sobre valores, temos o plano anual a partir de R$ 169,90, treinando 3x na semana.
+🤖 Os detalhes de cada plano são apresentados pela equipe na recepção, de acordo com o seu perfil. Para quem já treina, a estrutura de 1.200 m² com equipamentos de ponta Real Leader e Cimerian faz muita diferença.
+🤖 Você já conhece o CT Orange House?
+👤 Não consegue me passar por aqui o valor ?
+🤖 Entendo, você quer ter uma ideia do investimento antes de decidir. Por aqui eu tenho só esse valor de referência, a partir de R$ 169,90 no plano anual, treinando 3x na semana.
+🤖 Quem passa todos os valores certinho é a equipe, na recepção do CT. Que tal conhecer o espaço com uma diária grátis? Posso te agendar hoje ou amanhã?
+👤 Para amanhã por favor
+🤖 Perfeito, vou anotar amanhã então!
+🤖 Que tal vir conhecer o CT pessoalmente, com uma diária grátis?
+👤 As 14hrs
+🤖 Amanhã, quarta, 16/12, às 14h, ótimo! Pra eu passar sua preferência para a equipe, qual é o seu nome?
+👤 Tamara Gomes
+🤖 Anotado, Tamara! Passei para a equipe sua preferência: quarta-feira, 16/12, às 14h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Tamara Gomes","ja_treina":true,"status":"solicitado"} | agendamentos: ["qua., 16/12, 14:00 solicitado"]
+   💬 Depois de a lead dizer "Já treino! Queria saber quanto custa", a assistente respondeu com o preço, mas sem usar o nome (que ainda não tinha) e já emendou argumentos de estrutura e a pergunta se conhece o CT. Isso ficou meio robótico, e a lead ignorou a pergunta.
+   💬 Na segunda mensagem sobre preço, a assistente repetiu quase literalmente o valor e a explicação de que a equipe passa os detalhes na recepção. Ficou redundante.
+   💬 Ofereceu a diária de forma abrupta logo após a lead insistir no preço, sem entender o objetivo da Tamara nem apresentar diferenciais. Não foi consultiva, ficou com cara de empurrar.
+   💬 Depois que a lead respondeu "Para amanhã por favor", a assistente disse "vou anotar amanhã" e repetiu o convite para a diária ("Que tal vir conhecer o CT pessoalmente, com uma diária grátis?"). Era uma pergunta redundante, já que a lead tinha aceitado, e passou a impressão de mensagem automática.
+   💬 Não perguntou o objetivo da lead nem qual é o treino atual dela. Ela já treina, o que era um gancho de conversa, e a assistente não aprofundou o diálogo.
+   💬 A informação de que a diária é só para maiores de 18 anos e a exigência de documento só apareceram na mensagem final, entre parênteses. Seria melhor ter confirmado a idade antes de agendar, e a frase soou como aviso solto.
+   💬 "Passei para a equipe" e "a Emilly ou a Keyla vai confirmar" ficaram corretos. Mas a mensagem final está longa, junta muitas informações e não informa que o horário das 14h cai no período diurno (Emilly), o que seria mais natural.
+
+RESUMO rodada 76: 3/3 cenários sem falha nas verificações automáticas | nota média da avaliadora: 6.0

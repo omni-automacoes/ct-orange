@@ -1,0 +1,35 @@
+
+===== 10b Remarcar =====
+👤 Oi, já treino, me chamo Leonardo. Quero a diária na segunda às 18h
+🤖 Que legal, Leonardo! Aqui você vai sentir na prática a diferença de um centro de treinamento para as academias comuns.
+🤖 Combinado! Sua diária grátis está agendada para segunda-feira, 23/11, às 18h.
+
+Endereço: Rua Exemplo, 123 — Centro
+Mapa: https://maps.google.com/?q=CT+Orange
+
+Para a diária, traga um documento com foto e roupa adequada para treinar. Estamos te esperando!
+   ⏱ 25s
+👤 Opa, surgiu um compromisso na segunda. Pode ser terça às 19h?
+🤖 Tranquilo, Leonardo! Remarquei sua diária grátis para terça-feira, 24/11, às 19h.
+🤖 Endereço: Rua Exemplo, 123 — Centro
+Mapa: https://maps.google.com/?q=CT+Orange
+
+Lembre de trazer um documento com foto e roupa adequada para treinar. Estamos te esperando!
+   ⏱ 25s
+📋 lead: {"nome":"Leonardo","ja_treina":true,"status":"agendado"}
+📅 agendamentos: [{"quando":"23/11/2026, 18:00:00","status":"remarcado"},{"quando":"24/11/2026, 19:00:00","status":"agendado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe, remarcou, aviso_equipe
+
+===== 11b Cancelar =====
+👤 Olá, sou Marta, vou começar a treinar, quero a diária na segunda às 20h
+🤖 Oii, Marta! Que ótimo, vamos te receber com prazer! Sua diária grátis está agendada para *segunda-feira, 23/11, às 20h*.
+🤖 Endereço: Rua Exemplo, 123 — Centro. Mapa: https://maps.google.com/?q=CT+Orange
+Não esqueça de levar um documento com foto e roupa adequada para treinar. Estamos te esperando!
+   ⏱ 26s
+👤 Preciso cancelar, depois eu vejo outro dia
+🤖 Tudo bem, Marta, já cancelei sua diária de segunda, dia 23/11, às 20h.
+🤖 Quando quiser, é só me chamar aqui que a gente escolhe outro dia e horário para você conhecer a CT Orange. Tem algum dia que fica melhor para você?
+   ⏱ 23s
+📋 lead: {"nome":"Marta","ja_treina":false,"status":"em_conversa"}
+📅 agendamentos: [{"quando":"23/11/2026, 20:00:00","status":"cancelado"}]
+📌 eventos: lead_novo, agendou, aviso_equipe, cancelou, aviso_equipe

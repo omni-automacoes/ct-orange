@@ -1,0 +1,69 @@
+// Camada de dados do painel: todas as consultas ao Supabase ficam aqui.
+(function (g) {
+  const ok = async (p) => {
+    const { data, error } = await p;
+    if (error) throw new Error(error.message);
+    return data;
+  };
+
+  g.CTAPI = {
+    // ---------- autenticação ----------
+    entrar: (sb, email, senha) => sb.auth.signInWithPassword({ email, password: senha }),
+    sair: (sb) => sb.auth.signOut(),
+    sessao: async (sb) => (await sb.auth.getSession()).data.session,
+
+    // ---------- configurações ----------
+    configuracoes: async (sb) => {
+      const rows = await ok(sb.from('configuracoes').select('chave,valor'));
+      return Object.fromEntries(rows.map((r) => [r.chave, r.valor]));
+    },
+    salvarConfig: async (sb, pares) => {
+      for (const [chave, valor] of pares) await ok(sb.from('configuracoes').update({ valor }).eq('chave', chave));
+    },
+
+    // ---------- visão geral ----------
+    resumo: async (sb, desdeISO) => {
+      const [leads, ags, usos] = await Promise.all([
+        ok(sb.from('leads').select('id,status,created_at').gte('created_at', desdeISO)),
+        ok(sb.from('agendamentos').select('id,status,lead_id,created_at').gte('created_at', desdeISO)),
+        ok(sb.from('eventos').select('dados').eq('tipo', 'ia_uso').gte('created_at', desdeISO)),
+      ]);
+      return { leads, ags, usos };
+    },
+    proximosAgendamentos: (sb, limite = 6) => ok(
+      sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone)')
+        .in('status', ['solicitado', 'agendado']).gte('data_hora', new Date(Date.now() - 3600000).toISOString())
+        .order('data_hora').limit(limite)),
+    precisamAtencao: async (sb) => {
+      const [humanos, falhas] = await Promise.all([
+        ok(sb.from('leads').select('id,nome,nome_whatsapp,telefone,updated_at').eq('status', 'pediu_humano').order('updated_at', { ascending: false }).limit(8)),
+        ok(sb.from('mensagens').select('id,lead_id,created_at,leads(nome,nome_whatsapp,telefone)').eq('status_envio', 'erro').gte('created_at', new Date(Date.now() - 3 * 86400000).toISOString()).order('id', { ascending: false }).limit(8)),
+      ]);
+      return { humanos, falhas };
+    },
+
+    // ---------- conversas ----------
+    leads: (sb) => ok(sb.from('leads').select('*').order('updated_at', { ascending: false }).limit(1000)),
+    ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,tipo,conteudo,created_at').order('id', { ascending: false }).limit(600)),
+    lead: async (sb, id) => (await ok(sb.from('leads').select('*').eq('id', id)))[0],
+    mensagens: (sb, leadId) => ok(sb.from('mensagens').select('id,direcao,autor,tipo,conteudo,status_envio,erro,created_at').eq('lead_id', leadId).order('id')),
+    agendamentosDoLead: (sb, leadId) => ok(sb.from('agendamentos').select('id,data_hora,status,created_at').eq('lead_id', leadId).order('created_at', { ascending: false })),
+    atualizarLead: (sb, id, campos) => ok(sb.from('leads').update(campos).eq('id', id).select('id')),
+
+    // ---------- agendamentos ----------
+    agendamentos: (sb, filtro) => {
+      let q = sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)');
+      if (filtro === 'proximos') q = q.in('status', ['solicitado', 'agendado']).gte('data_hora', new Date(Date.now() - 6 * 3600000).toISOString()).order('data_hora');
+      else if (filtro === 'passados') q = q.lt('data_hora', new Date().toISOString()).gte('data_hora', new Date(Date.now() - 14 * 86400000).toISOString()).order('data_hora', { ascending: false });
+      else q = q.order('data_hora', { ascending: false }).limit(300);
+      return ok(q);
+    },
+    atualizarAgendamento: (sb, id, status) => ok(sb.from('agendamentos').update({ status }).eq('id', id).select('id')),
+
+    // ---------- base de conhecimento ----------
+    base: (sb) => ok(sb.from('base_conhecimento').select('*').order('ordem').order('id')),
+    criarItemBase: async (sb, item) => (await ok(sb.from('base_conhecimento').insert(item).select('*')))[0],
+    salvarItemBase: (sb, id, campos) => ok(sb.from('base_conhecimento').update(campos).eq('id', id).select('id')),
+    excluirItemBase: (sb, id) => ok(sb.from('base_conhecimento').delete().eq('id', id)),
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,32 @@
+const fs = require('fs');
+(async () => {
+  const keys = await (await fetch(`https://api.supabase.com/v1/projects/${process.env.SB_REF}/api-keys?reveal=true`, { headers: { Authorization: 'Bearer ' + process.env.SB_PAT } })).json();
+  const ANON = keys.find(k => k.name === 'anon').api_key, URL = process.env.SB_URL;
+  const txt = fs.readFileSync('C:/Users/rodri/Documents/OMNI AUTOMAÇÕES/CT ORANGE/ACESSO-PAINEL.txt', 'utf8');
+  const email = txt.match(/Email: (.+)/)[1].trim(), senha = txt.match(/Senha: (.+)/)[1].trim();
+  const tok = await (await fetch(URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: senha }) })).json();
+  console.log('login:', tok.access_token ? 'OK' : 'FALHOU ' + JSON.stringify(tok));
+  const H = { apikey: ANON, Authorization: 'Bearer ' + tok.access_token, 'Content-Type': 'application/json', Prefer: 'return=representation' };
+  const r = async (p, o = {}) => { const x = await fetch(URL + '/rest/v1/' + p, { headers: H, ...o }); const t = await x.text(); return { s: x.status, j: t ? JSON.parse(t) : null }; };
+  const ok = (n, c, extra = '') => console.log((c ? '✅ ' : '❌ ') + n + (extra ? ' — ' + extra : ''));
+  let x = await r('leads?select=*&order=updated_at.desc&limit=1000'); ok('listar leads', x.s === 200 && x.j.length > 0, x.j.length + ' leads');
+  const lid = x.j.find(l => l.telefone === '5500000000025').id;
+  x = await r(`mensagens?select=id,direcao,conteudo&lead_id=eq.${lid}&order=id`); ok('ler conversa', x.s === 200 && x.j.length > 0, x.j.length + ' mensagens');
+  x = await r('agendamentos?select=id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)&order=data_hora.desc&limit=5'); ok('agendamentos + dados do lead', x.s === 200 && x.j[0] && x.j[0].leads, x.j.length + ' linhas');
+  x = await r('eventos?select=dados&tipo=eq.ia_uso'); const tin = x.j.reduce((s, u) => s + (u.dados.entrada || 0), 0), tout = x.j.reduce((s, u) => s + (u.dados.saida || 0), 0);
+  ok('uso da IA', x.s === 200, `${x.j.length} respostas, ${tin} tokens entrada, ${tout} saída ≈ US$ ${(tin / 1e6 * 0.1 + tout / 1e6 * 0.5).toFixed(4)}`);
+  x = await r(`leads?id=eq.${lid}`, { method: 'PATCH', body: JSON.stringify({ ia_ativa: false }) }); ok('pausar IA do lead', x.s === 200 && x.j[0].ia_ativa === false);
+  await r(`leads?id=eq.${lid}`, { method: 'PATCH', body: JSON.stringify({ ia_ativa: true }) });
+  x = await r('base_conhecimento', { method: 'POST', body: JSON.stringify({ categoria: 'Teste', titulo: 'teste painel', conteudo: 'x' }) }); ok('criar item na base', x.s === 201); const kid = x.j[0].id;
+  x = await r(`base_conhecimento?id=eq.${kid}`, { method: 'PATCH', body: JSON.stringify({ conteudo: 'editado' }) }); ok('editar item da base', x.s === 200 && x.j[0].conteudo === 'editado');
+  x = await r(`base_conhecimento?id=eq.${kid}`, { method: 'DELETE' }); ok('excluir item da base', x.s === 200 || x.s === 204);
+  x = await r('configuracoes?chave=eq.lembrete_horas_antes', { method: 'PATCH', body: JSON.stringify({ valor: 3 }) }); ok('salvar configuração', x.s === 200 && x.j.length === 1);
+  x = await r('mensagens', { method: 'POST', body: JSON.stringify({ lead_id: lid, direcao: 'saida', autor: 'humano', conteudo: 'x' }) }); ok('painel NÃO pode inserir mensagens', x.s >= 400, 'HTTP ' + x.s);
+  x = await r(`leads?id=eq.${lid}`, { method: 'DELETE' }); ok('painel NÃO pode apagar leads', x.s === 200 ? x.j.length === 0 : x.s >= 400);
+  x = await r('rpc/tarefas_pendentes', { method: 'POST', body: '{}' }); ok('painel NÃO executa funções internas', x.s >= 400, 'HTTP ' + x.s);
+  // sem login
+  const A = { apikey: ANON, Authorization: 'Bearer ' + ANON };
+  const y = await (await fetch(URL + '/rest/v1/mensagens?select=id&limit=1', { headers: A })).json(); ok('sem login não lê nada', Array.isArray(y) && y.length === 0);
+  const sg = await (await fetch(URL + '/auth/v1/signup', { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'invasor@teste.com', password: 'Senha12345!' }) })).json();
+  ok('cadastro público bloqueado', !sg.access_token && !sg.id, JSON.stringify(sg).slice(0, 80));
+})();

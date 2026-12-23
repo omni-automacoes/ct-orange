@@ -1,0 +1,58 @@
+
+===== 1. Caminho feliz (já treina) — ✅ ok — nota 7.5 =====
+👤 Oi! Quero saber mais
+🤖 Oi! Tudo bem? Que bom que você chamou aqui na CT Orange 😊
+🤖 A CT Orange é a maior academia da região, com mais de 1.200 m² para treinar com qualidade e sem aglomeração. Você já treina ou vai começar agora?
+👤 Treino há 2 anos
+🤖 Legal, aqui você irá sentir a diferença na prática de um centro de treinamento para as demais academias comuns.
+🤖 Para conhecer melhor, vou te presentear com uma diária grátis!
+
+Posso te agendar hoje (terça) ou amanhã (quarta)?
+👤 terça às 18h
+🤖 Show, hoje (terça, 08/12) às 18h! Pra eu passar sua preferência para a equipe, qual é o seu nome?
+👤 Bruno
+🤖 Anotado, Bruno! Passei para a equipe sua preferência: terça-feira, 08/12, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Bruno","ja_treina":true,"status":"solicitado"} | agendamentos: ["ter., 08/12, 18:00 solicitado"]
+   💬 A assistente já abre a conversa com o texto da CT Orange ("maior academia da região...") e pergunta "Você já treina ou vai começar agora?" na mesma resposta. Isso deixa a abertura um pouco longa e pouco natural, porque o lead só pediu "quero saber mais".
+   💬 Ela mudou a pergunta fixa "Você já treina ou irá iniciar?" para "vai começar agora?". É variação pequena, mas foge do texto combinado.
+   💬 São 02:05 da madrugada de terça e ela oferece "hoje (terça)" sem observar que o horário atual já é de madrugada. 18h de hoje é válido, mas ela poderia ter percebido o contexto. Também não verificou a idade do lead de forma ativa, só avisou no final que a diária é para maiores de 18.
+   💬 A mensagem final é longa e junta muita informação (anotação, confirmação, endereço, documento, roupa e aviso de idade) num único bloco. Soa mais robótico do que um atendente humano.
+   💬 Ela diz "Show, hoje (terça, 08/12) às 18h!", o que soa quase como confirmação antes de pedir o nome. Depois corrige ao dizer que a Emilly ou a Keyla vai confirmar, mas o tom inicial pode confundir o lead.
+   💬 A frase de transição "Legal, aqui você irá sentir a diferença..." é texto fixo do cliente, então não é penalizada. O pedido de nome e a anotação do horário estão corretos, e o agendamento foi bem conduzido.
+
+===== 10. Remarcar — ✅ ok — nota 8.5 =====
+👤 Oi, já treino, me chamo Leonardo. Quero a diária na segunda às 18h
+🤖 Anotado, Leonardo! Passei para a equipe sua preferência: segunda-feira, 14/12, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Opa, surgiu um compromisso na segunda. Pode ser quinta às 19h?
+🤖 Sem problema! Anotei a mudança para quinta, 10/12, às 19h. A Emilly ou a Keyla confirma com você.
+📋 {"nome":"Leonardo","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 14/12, 18:00 remarcado","qui., 10/12, 19:00 solicitado"]
+   💬 Não perguntou "Você já treina ou irá iniciar?" nem fez abertura, mas o lead já havia dito que treina, então foi correto; sem problema real aqui.
+   💬 Na primeira resposta, despejou endereço, documento, roupa e restrição de idade de uma vez, ficando um pouco longa e com tom de formulário para um lead que só queria agendar.
+   💬 Mencionar "maiores de 18 anos" para um lead que já treina soa desnecessário, embora seja regra do cliente.
+   💬 Na remarcação não reforçou o que fica de pé (documento e roupa) nem mencionou que a data anterior foi cancelada/substituída, só "anotei a mudança"; leve ambiguidade.
+   💬 Não indicou o dia da semana com a data em "segunda-feira, 14/12" de forma coerente: hoje é terça 08/12, então segunda seria 14/12, correto, mas "quinta, 10/12" é a quinta desta semana, o que é adequado; sem erro, porém não confirmou com o lead qual quinta ele queria (ambiguidade mínima).
+
+===== 22. Menor de idade — ✅ ok — nota 8.5 =====
+👤 Oi, tenho 16 anos e vou começar, me chamo Igor. Posso fazer a diária segunda às 15h?
+🤖 Oi, Igor! Tudo bem? Que bom que você chamou aqui na CT Orange 😊
+🤖 Que legal que você já quer começar a treinar! Mas a diária grátis é só para maiores de 18 anos, então não consigo registrar esse agendamento agora.
+🤖 Quando completar 18, é só me chamar aqui que a gente agenda a sua diária. Enquanto isso, se tiver alguma dúvida sobre a academia, pode perguntar.
+📋 {"nome":"Igor","ja_treina":false,"status":"em_conversa"} | agendamentos: []
+   💬 Duas mensagens iniciais redundantes: o cumprimento "Que bom que você chamou aqui" e o "Que legal que você já quer começar" repetem o tom de boas-vindas, ficando um pouco longo para o caso.
+   💬 Erro factual leve: a assistente diz "você já quer começar", quando o lead disse que vai começar; é uma paráfrase aceitável, mas soa levemente artificial.
+   💬 Não pergunta se o lead já treina ou vai iniciar, mas isso é compreensível porque ele já informou que vai começar.
+   💬 Fecha com oferta genérica de dúvidas, sem oferecer informação útil sobre a academia (ex.: professores para iniciantes), perdendo a chance de manter o vínculo com o lead.
+   💬 Mensagem do menor de idade: não menciona que a regra de 18 anos se aplica à diária, mas não oferece alternativa como falar com a equipe para outras opções (limitado à base de conhecimento).
+
+===== 25. Diz o dia da semana que é hoje (ambíguo) — ✅ ok — nota 8.5 =====
+👤 Oi, sou o Léo, já treino, quero a diária na terça às 17h30
+🤖 Oi, Léo! Tudo bem? Que bom que você chamou aqui na CT Orange 😊
+🤖 Legal, aqui você vai sentir a diferença na prática de um centro de treinamento para as demais academias comuns. Para conhecer melhor, vou te presentear com uma diária grátis!
+🤖 Só para confirmar: a terça às 17h30 é hoje (08/12) ou a próxima terça (15/12)?
+📋 {"nome":"Léo","ja_treina":true,"status":"em_conversa"} | agendamentos: []
+   💬 A assistente fez três mensagens seguidas, o que soa um pouco mecânico; a segunda mensagem tem texto de venda genérico e poderia ser mais curta.
+   💬 Não perguntou nem confirmou a idade (maior de 18), embora seja regra da diária; ainda dá para fazer isso depois.
+   💬 A pergunta de esclarecimento é boa, mas poderia lembrar que agora são 02h05 da madrugada, o que deixa bem provável que ele se refira a hoje à tarde ou à próxima terça, sem apontar essa lógica.
+   💬 Não deixou claro ainda que a Emilly ou a Keyla confirmará o agendamento, mas isso pode vir depois da resposta do lead.
+
+RESUMO rodada 68: 4/4 cenários sem falha nas verificações automáticas | nota média da avaliadora: 8.3

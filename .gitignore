@@ -1,0 +1,15 @@
+# Acessos e senhas: nunca vão para o repositório
+ACESSO-PAINEL.txt
+*.env
+.env*
+env.sh
+
+# Pacote gerado a partir de painel-site/ (dá para refazer a qualquer momento)
+painel-site.zip
+
+# Imagens soltas que não fazem parte do projeto
+1368e05c-79c3-4d26-a02d-70558401cf30.png
+
+# Configuração local do Claude Code e dependências
+.claude/
+node_modules/

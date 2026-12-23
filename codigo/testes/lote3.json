@@ -1,0 +1,6 @@
+[
+ {"titulo":"09 Horário fechado","telefone":"5500000000209","nome":"Karen","passos":[{"msgs":["Oi, já treino. Quero a diária domingo às 16h, sou a Karen"]},{"msgs":["pode ser às 9h então"]}]},
+ {"titulo":"10 Remarcar","telefone":"5500000000210","nome":"Leo","passos":[{"msgs":["Oi, já treino, quero agendar a diária amanhã às 7h. Me chamo Leonardo"]},{"msgs":["Opa, surgiu um compromisso, não vou conseguir amanhã. Pode ser sábado às 10h?"]}]},
+ {"titulo":"11 Cancelar","telefone":"5500000000211","nome":"Marta","passos":[{"msgs":["Olá, sou Marta, vou começar a treinar, quero a diária amanhã às 20h"]},{"msgs":["Preciso cancelar, depois eu vejo outro dia"]}]},
+ {"titulo":"12 Pergunta fora da base","telefone":"5500000000212","nome":"Nando","passos":[{"msgs":["Vocês têm piscina e aula de natação? E quanto custa o personal?"]}]}
+]

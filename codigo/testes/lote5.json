@@ -1,0 +1,4 @@
+[
+ {"titulo":"10b Remarcar","telefone":"5500000000220","nome":"Leo","passos":[{"msgs":["Oi, já treino, me chamo Leonardo. Quero a diária na segunda às 18h"]},{"msgs":["Opa, surgiu um compromisso na segunda. Pode ser terça às 19h?"]}]},
+ {"titulo":"11b Cancelar","telefone":"5500000000221","nome":"Marta","passos":[{"msgs":["Olá, sou Marta, vou começar a treinar, quero a diária na segunda às 20h"]},{"msgs":["Preciso cancelar, depois eu vejo outro dia"]}]}
+]

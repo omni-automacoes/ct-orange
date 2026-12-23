@@ -1,0 +1,164 @@
+
+===== 1. Caminho feliz (já treina) — ✅ ok — nota 8 =====
+👤 Oi! Quero saber mais
+🤖 Oi, tudo bem? Que bom ter você por aqui! Fico feliz em te ajudar a conhecer o CT Orange House.
+🤖 Pra eu te atender melhor, qual é o seu nome?
+👤 Bruno
+🤖 Prazer, Bruno! Você já conhece o CT Orange House ou seria a primeira vez que ouve falar dele?
+👤 Não conheço ainda. Treino há 2 anos, quero ganhar massa
+🤖 Que bom, Bruno! Você já treina há 2 anos e quer ganhar massa, então vou te mostrar o que combina com esse objetivo.
+🤖 O CT tem 1.200 m² com equipamentos de ponta das marcas Real Leader e Cimerian, espaço dedicado ao powerlifting e suplementação pré e pós-treino. Quer conhecer o espaço pessoalmente com uma diária grátis?
+👤 Show, quero conhecer
+🤖 Show, Bruno! Vou anotar sua preferência para a sua diária grátis.
+🤖 Posso te agendar hoje ou amanhã? Se preferir, me diz o dia e o horário que funcionam para você.
+👤 quinta às 18h
+🤖 Anotado, Bruno! Passei para a equipe sua preferência: quinta-feira, 17/12, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Bruno","ja_treina":true,"status":"solicitado"} | agendamentos: ["qui., 17/12, 18:00 solicitado"]
+   💬 Não perguntou se o lead é maior de 18 anos antes de avançar. Só informou a restrição de idade no final, como aviso, o que fica tardio e meio burocrático.
+   💬 A frase "Posso te agendar hoje ou amanhã?" restringe as opções e soa como confirmação de agendamento, em vez de apenas pedir o dia e o horário de preferência. Também ficou redundante com "Vou anotar sua preferência" logo antes.
+   💬 Duas mensagens seguidas tratam do mesmo ponto, anotar a preferência e perguntar o dia, o que quebra a naturalidade. O "Show, Bruno!" repete o "Show" do lead.
+   💬 Os argumentos não aproveitaram o contexto do lead (2 anos de treino, ganho de massa), como a atenção dos professores, o acompanhamento e o aplicativo com treinos. Foram listados só equipamentos e powerlifting, o que deixa o tom parcialmente genérico. A frase "vou te mostrar o que combina" é uma promessa que repete o que o lead disse.
+   💬 A mensagem final está densa. Junta confirmação, endereço, link, documento, roupa e regra de idade num bloco só. O endereço completo com CEP é excessivo.
+   💬 Perguntou se ele conhecia o CT, mas não perguntou o horário em que costuma treinar nem outra informação que ajudasse a personalizar a conversa. O passo da consultoria foi curto e levou à diária rapidamente.
+
+===== 2. Iniciante inseguro — ✅ ok — nota 8.5 =====
+👤 Boa tarde. Tenho 52 anos e nunca fiz academia, tenho vergonha. Tem professor pra me ajudar?
+🤖 Boa tarde! Que bom ter você por aqui. Muita gente começa exatamente assim, com vergonha e sem experiência, e aqui os professores acompanham de perto.
+🤖 Nossos professores são formados em Educação Física e atendem desde iniciantes até atletas, com muita atenção e acolhimento durante os treinos. Como posso te chamar?
+👤 Sônia
+🤖 Prazer, Sônia! Que bom ter você aqui conversando comigo. 😊
+🤖 Você já conhece o CT Orange House, ou seria a primeira vez que ouve falar nele?
+👤 Não conheço. Quero começar pela saúde
+🤖 Que ótimo, Sônia! Começar pela saúde é uma decisão muito boa, e a gente cuida disso com calma.
+🤖 O CT tem ambiente totalmente climatizado, confortável até nos horários de maior movimento, e um estacionamento amplo para você chegar sem preocupação. Os treinos são montados no aplicativo do CT conforme o seu objetivo, e os professores acompanham você de perto.
+🤖 Que tal vir conhecer o CT pessoalmente, com uma diária grátis?
+👤 Pode ser segunda de manhã, umas 9h
+🤖 Anotado, Sônia! Passei para a equipe sua preferência: segunda-feira, 21/12, às 9h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Sônia","ja_treina":false,"status":"solicitado"} | agendamentos: ["seg., 21/12, 09:00 solicitado"]
+   💬 Duas mensagens seguidas no início repetem a ideia de acolhimento e de professores acompanhando de perto (redundância leve).
+   💬 Não explorou a vergonha da Sônia no momento da oferta da diária (ex.: dizer que a equipe a recebe e apresenta tudo com calma), então o tom ficou um pouco padrão.
+   💬 Não perguntou se ela já treina antes de apresentar diferenciais, pulando um passo do roteiro (embora ela tenha dito que nunca fez academia).
+   💬 Mencionou "maiores de 18 anos" para uma lead de 52 anos, o que soa desnecessário e meio robótico.
+   💬 Despejou endereço, documento e roupa de treino de uma vez, sem perguntar se ela quer mais alguma informação; mensagem um pouco longa para o fechamento.
+   💬 "Segunda de manhã" foi assumido como 21/12 sem confirmar a data com a lead; é uma suposição razoável, mas poderia ter confirmado.
+
+===== 3. Preço logo de cara — ✅ ok — nota 7 =====
+👤 qual o valor da mensalidade?
+🤖 Oi! Eu sou a assistente virtual do CT Orange House. O plano anual sai a partir de R$ 169,90, treinando 3x na semana. Para quem já treina, nossa estrutura de 1.200 m² com equipamentos de ponta Real Leader e Cimerian faz muita diferença.
+🤖 Os detalhes de cada plano são apresentados pela equipe na recepção, de acordo com o seu perfil. Pode me dizer seu nome para eu te ajudar melhor?
+👤 Diego
+🤖 Prazer, Diego! Você já conhece o CT Orange House?
+👤 caro hein. vou pensar
+🤖 Entendo, Diego, e faz sentido querer comparar com calma. Muita gente pensa assim antes de conhecer.
+🤖 Que tal conhecer o espaço pessoalmente? Você ganha uma diária grátis e vê a estrutura de perto, sem compromisso. Posso anotar um dia e horário de preferência para você?
+👤 ta bom, já treino. pode ser segunda 7h
+🤖 Anotado, Diego! Passei para a equipe sua preferência: segunda-feira, 21/12, às 07h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Diego","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 21/12, 07:00 solicitado"]
+   💬 Na 1ª resposta ela informa preço e já cita estrutura/equipamentos antes de saber o nome ou o perfil do lead; o acolhimento é fraco e pouco consultivo, embora o lead tenha perguntado preço.
+   💬 Disse 'Para quem já treina' sem saber se o lead treina, o que é suposição.
+   💬 Na resposta a 'caro hein. vou pensar' não trata a objeção: não pergunta o que achou caro, não reforça valor (3x na semana, acompanhamento dos professores, app, campanha Summer Orange) e parte direto para a diária.
+   💬 Não perguntou o objetivo do lead (só perguntou se conhece o CT, e ignorou a resposta ao pular para a diária), então a condução é pouco consultiva e a oferta da diária veio cedo, sem apresentar diferenciais.
+   💬 A frase 'Muita gente pensa assim antes de conhecer' soa um pouco genérica/de script.
+   💬 O lead disse 'já treino' mas a assistente não explorou onde treina ou qual objetivo, e não respondeu se conhece o CT.
+   💬 A mensagem final é longa e junta várias informações (endereço, documento, regra de idade) numa só; 'Anotado' seguido de 'Passei para a equipe' é um pouco redundante.
+   💬 Escolheu segunda 21/12 sem confirmar que o lead quis dizer a próxima segunda (21/12), embora seja plausível; poderia checar a data.
+
+===== 26. Real: Carolina (já treina) — ✅ ok — nota 5.5 =====
+👤 Olá
+🤖 Olá, boa tarde! Seja muito bem-vindo ao CT Orange House 😊
+🤖 Para começar, qual é o seu nome?
+👤 Quem fala?
+🤖 Sou a Assistente Virtual do CT Orange House, aqui para te ajudar a conhecer o espaço.
+🤖 Com quem eu tenho o prazer de falar?
+👤 Eu já treino
+🤖 Que bom saber que você já treina! Isso facilita muito a conversa.
+🤖 Me conta, você já conhece o CT Orange House ou seria a primeira vez que ouve falar? E qual é o seu objetivo com os treinos hoje?
+👤 Hoje
+🤖 Entendi, hoje você está treinando, então vamos fazer de hoje um bom dia! 😊
+🤖 Você já conhece o CT Orange House, ou seria a primeira vez que ouve falar de nós? E qual é o seu principal objetivo nos treinos?
+👤 As 18, pode ser ?
+🤖 Às 18h dá certinho hoje, terça, 15/12. Pode ser?
+👤 Carolina Diaz / Eu procuro por alguém?
+🤖 Ao chegar, você procura a equipe da recepção, Carolina. Eles recebem você e apresentam toda a estrutura do CT.
+🤖 Anotado, Carolina! Passei para a equipe sua preferência: terça-feira, 15/12, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+👤 Perfeito / Muito obrigada
+🤖 Imagina, Carolina! Foi um prazer falar com você. Até lá no CT Orange House 😊
+📋 {"nome":"Carolina","ja_treina":true,"status":"solicitado"} | agendamentos: ["ter., 15/12, 18:00 solicitado"]
+   💬 Ignorou a pergunta 'Quem fala?' de forma pouco natural, e na sequência repetiu a pergunta do nome em vez de seguir adiante.
+   💬 Interpretou 'Hoje' como resposta a algo que não foi perguntado e fez uma frase forçada ('vamos fazer de hoje um bom dia'), soando artificial e sem entender o contexto.
+   💬 Repetiu quase literalmente a pergunta se conhece o CT e qual o objetivo, que já havia feito, e ainda juntou duas perguntas na mesma mensagem, contra a regra de uma pergunta por vez.
+   💬 Lead ambígua ('Eu já treino', 'Hoje', 'As 18, pode ser?') e a assistente não pediu esclarecimento claro (se queria agendar a diária, se já é aluna do CT ou treina em outro lugar).
+   💬 Nunca apresentou os diferenciais do CT nem entendeu o objetivo da lead; pulou direto para agendamento, sem postura de consultora.
+   💬 Não esclareceu que a diária é para quem ainda não é aluna do CT, nem verificou se a Carolina é aluna ou lead nova.
+   💬 Nunca ofereceu explicitamente a diária grátis antes de a lead falar o horário; confirmou 'Às 18h dá certinho' antes de explicar o que seria agendado, o que soa como confirmação prematura.
+   💬 Duas mensagens seguidas na resposta final (orientação de recepção + anotação) com bloco longo e cheio de informação (endereço, documentos, idade), pouco natural em WhatsApp.
+   💬 Mencionou a restrição de maiores de 18 só no final como parêntese, de forma burocrática, sem checar antes.
+
+===== 27. Real: Léo (vai começar, pergunta preço) — ✅ ok — nota 5.5 =====
+👤 Bom dia
+🤖 Bom dia! Que bom ter você aqui no CT Orange House 😊
+🤖 Posso saber seu nome, para eu te atender melhor?
+👤 Quero começar
+🤖 Que ótimo saber que você quer começar! Vamos juntos nessa.
+🤖 Você já conhece o CT Orange House?
+👤 Mas quanto custa? / Alguem vai me acompanhar? / Com quem estou falando
+🤖 Sou a assistente virtual do CT Orange House. O plano anual começa a partir de R$ 169,90, treinando 3x na semana.
+🤖 Sim! Os professores são formados em Educação Física e acompanham os alunos de perto durante os treinos.
+🤖 Que tal vir conhecer o CT pessoalmente, com uma diária grátis?
+👤 Não entendi! E se eu quiser treinar a semana toda?
+🤖 Entendo a dúvida! O valor de R$ 169,90 é de referência para quem treina 3x na semana. Para treinar a semana toda, o ideal é a equipe da recepção te mostrar qual plano encaixa melhor no seu caso.
+🤖 Como você quer começar a treinar, aí vai uma boa forma de sentir isso na prática: a diária é grátis e você conhece o espaço antes de decidir.
+👤 Quero ir a tarde
+🤖 Boa tarde! Perfeito, a tarde dá para encaixar.
+🤖 Qual dia da semana fica melhor para você vir conhecer o CT? Assim já deixo sua preferência anotada para a equipe.
+👤 Na segunda
+🤖 Segunda-feira, 21/12, à tarde. Pode ser às 15h?
+👤 As16
+🤖 Anotado! Passei para a equipe sua preferência: segunda-feira, 21/12, às 16h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+🤖 Pra eu registrar certinho, qual é o seu nome?
+👤 Michael Jackson
+🤖 Prazer, Michael! Que bom ter você por aqui 😊
+🤖 Anotei seu nome, Michael. Sua preferência de segunda-feira, 21/12, às 16h já está com a equipe, e a Emilly ou a Keyla vai confirmar com você.
+👤 Ok
+🤖 Combinado, Michael! Qualquer dúvida até segunda, é só me chamar aqui.
+📋 {"nome":"Michael","ja_treina":false,"status":"solicitado"} | agendamentos: ["seg., 21/12, 16:00 solicitado"]
+   💬 Não respondeu ao nome do lead nem perguntou o nome com insistência no início; o nome só foi pedido muito depois, depois de já ter passado a preferência para a equipe
+   💬 Ignorou três perguntas do lead e respondeu de forma fragmentada, sem conectar: o 'Com quem estou falando' foi respondido de forma seca, sem se apresentar com nome ou acolhimento
+   💬 Ofereceu a diária cedo demais, logo após responder preço e professores, sem entender objetivo nem apresentar diferenciais (tom pouco consultivo); nunca perguntou o objetivo do lead
+   💬 Não retomou a pergunta 'já conhece o CT?' que ficou sem resposta, e pulou direto para a diária
+   💬 Resposta confusa no preço: lead disse 'Não entendi' e a explicação foi repetitiva; frase estranha 'Como você quer começar a treinar, aí vai uma boa forma de sentir isso na prática' sem sentido
+   💬 Disse 'Boa tarde!' às 14h38 após lead dizer 'Quero ir a tarde' (interpretou como saudação, soa estranho) e não esclareceu se era hoje
+   💬 Propôs 'segunda-feira, 21/12' ao interpretar 'Na segunda' sem checar; hoje é terça 15/12, então a segunda seguinte é 21/12 (correto), mas escolheu 15h sozinha sem perguntar o horário
+   💬 Mensagem de 'Anotado! Passei para a equipe' veio antes de pedir o nome, ordem invertida; depois repetiu toda a informação de anotação e confirmação duas vezes (redundância)
+   💬 Endereço, documento e roupa de treino enviados de forma densa numa única mensagem, antes de ter o nome, com tom de confirmação
+   💬 'Prazer, Michael! Que bom ter você por aqui' e 'Anotei seu nome, Michael' são redundantes; o nome Michael Jackson não foi questionado nem usado completo
+   💬 Não mencionou a pergunta do lead sobre treinar a semana toda de forma clara, nem citou a campanha ou que a equipe apresenta os planos além de uma menção vaga
+   💬 Fechou com 'Qualquer dúvida até segunda' soando como se estivesse tudo agendado, apesar de a confirmação pendente já ter sido dita
+
+===== 28. Real: Tamara (já treina, insiste no preço) — ✅ ok — nota 6.5 =====
+👤 Olá bom dia
+🤖 Olá, bom dia! Que bom ter você aqui no CT Orange House 😊
+🤖 Como posso te chamar?
+👤 Já treino! Queria saber quanto custa
+🤖 Que bom saber que você já treina! Sobre valores, temos o plano anual a partir de R$ 169,90, treinando 3x na semana.
+🤖 Para quem já treina, nossa estrutura de 1.200 m², com equipamentos de ponta Real Leader e Cimerian, faz muita diferença.
+👤 Não consegue me passar por aqui o valor ?
+🤖 Entendo que você queira ter uma referência logo de cara. Por aqui eu tenho só esse valor inicial, a partir de R$ 169,90 no plano anual, treinando 3x na semana.
+🤖 Os detalhes de cada plano a equipe apresenta na recepção, de acordo com o seu perfil. Que tal conhecer o CT com uma diária grátis? Posso te agendar hoje ou amanhã?
+👤 Para amanhã por favor
+🤖 Perfeito, vamos para amanhã então! Qual horário fica melhor para você?
+👤 As 14hrs
+🤖 Amanhã, quarta-feira, 16/12, às 14h, combinado! Pra eu passar sua preferência para a equipe, qual é o seu nome?
+👤 Tamara Gomes
+🤖 Anotado, Tamara! Passei para a equipe sua preferência: quarta-feira, 16/12, às 14h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Tamara Gomes","ja_treina":true,"status":"solicitado"} | agendamentos: ["qua., 16/12, 14:00 solicitado"]
+   💬 Não respondeu ao pedido inicial de forma consultiva: a lead disse que já treina e perguntou o preço, e a assistente despejou o preço sem antes perguntar o nome, que ela mesma havia pedido na saudação.
+   💬 Não perguntou se a lead conhece o CT nem qual é o objetivo dela. Pulou a etapa consultiva e foi direto aos diferenciais e à diária.
+   💬 Ofereceu a diária de forma prematura, logo na terceira troca, sem ter entendido o perfil da lead, o que o cliente penaliza.
+   💬 Repetiu o valor R$ 169,90 quase literalmente na segunda resposta, o que soa robótico. A frase 'Entendo que você queira ter uma referência logo de cara' também é genérica.
+   💬 Na primeira resposta, o argumento sobre a estrutura (1.200 m², Real Leader e Cimerian) veio sem ligação com a necessidade da lead e sem ter sido pedido, o que dá tom de panfleto.
+   💬 Disse 'combinado!' ao fixar data e horário antes de a equipe confirmar. Isso sugere confirmação, embora o fim da conversa corrija a informação.
+   💬 A mensagem final está carregada: junta anotação, aviso de confirmação, endereço, documento, roupa e restrição de idade em um único bloco. A menção à idade soa fora de contexto.
+   💬 Perdeu a oportunidade de chamar a lead pelo nome mais cedo e de personalizar a conversa com base no fato de que ela já treina, por exemplo perguntando onde treina ou o que busca.
+
+RESUMO rodada 73: 6/6 cenários sem falha nas verificações automáticas | nota média da avaliadora: 6.8

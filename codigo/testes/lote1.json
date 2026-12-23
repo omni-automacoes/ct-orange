@@ -1,0 +1,6 @@
+[
+ {"titulo":"01 Caminho feliz (já treina)","telefone":"5500000000201","nome":"Bruno Lima","anuncio":true,"passos":[{"msgs":["Oi! Quero saber mais"]},{"msgs":["Treino há 2 anos"]},{"msgs":["amanhã às 18h"]},{"msgs":["Bruno"]}]},
+ {"titulo":"02 Iniciante inseguro","telefone":"5500000000202","nome":"Sonia","anuncio":true,"passos":[{"msgs":["Boa tarde. Tenho 52 anos e nunca fiz academia, tenho vergonha. Tem professor pra me ajudar?"]},{"msgs":["Vou começar sim. Pode ser sábado de manhã, umas 9h"]},{"msgs":["Sônia"]}]},
+ {"titulo":"03 Preço logo de cara","telefone":"5500000000203","nome":"Diego","anuncio":true,"passos":[{"msgs":["qual o valor da mensalidade?"]},{"msgs":["caro hein. vou pensar"]},{"msgs":["ta bom, já treino. pode ser segunda 7h, Diego"]}]},
+ {"titulo":"04 Áudio e imagem","telefone":"5500000000204","nome":"Ju","anuncio":true,"passos":[{"msgs":[{"audio":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/audio1.ogg"}]},{"msgs":[{"imagem":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/imagem1.png"}]},{"msgs":[{"audio":"https://qfknhsbzjspqmwwqlklt.supabase.co/storage/v1/object/public/testes/audio2.ogg"}]}]}
+]

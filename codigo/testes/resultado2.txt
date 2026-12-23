@@ -1,0 +1,50 @@
+
+===== 05 Mensagens em sequência =====
+👤 oi
+👤 tudo bem?
+👤 vcs abrem domingo?
+👤 e tem estacionamento?
+🤖 Oii, tudo bem? Sim, abrimos aos domingos das 8h às 12h! E temos estacionamento próprio.
+🤖 A CT Orange é a maior academia da região, com mais de 1.200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração. Você já treina ou vai começar agora?
+   ⏱ 24s
+👤 vou começar agora
+🤖 Que legal que você vai começar! Aqui você vai ter acompanhamento de alto nível dos professores e uma grande diversidade de equipamentos.
+🤖 Para conhecer melhor, vou te presentear com uma diária grátis! Posso te agendar hoje ou amanhã?
+   ⏱ 23s
+📋 lead: {"nome":null,"ja_treina":false,"status":"em_conversa"}
+📅 agendamentos: []
+📌 eventos: lead_novo
+
+===== 06 Pede humano =====
+👤 Oi
+🤖 Oii, tudo bem? Aqui é a assistente virtual da CT Orange, a maior academia da região, com mais de 1.200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração.
+🤖 Você já treina ou vai começar agora?
+   ⏱ 24s
+👤 Prefiro falar com um atendente de verdade, por favor
+🤖 Claro, entendo! Você pode falar com a nossa recepção pelo WhatsApp (11) 99999-9999, de segunda a sexta, das 8h às 20h.
+🤖 Se preferir, posso continuar te ajudando por aqui também. 😊
+   ⏱ 23s
+📋 lead: {"nome":null,"ja_treina":null,"status":"pediu_humano"}
+📅 agendamentos: []
+📌 eventos: lead_novo, pediu_humano, aviso_equipe
+
+===== 07 Aluno atual / cancelamento =====
+👤 Oi, já sou aluno de vocês e quero cancelar meu plano, como faço?
+🤖 Oii, tudo bem? Entendo, cancelamento é um assunto que a nossa equipe resolve direitinho.
+🤖 Para cancelar seu plano, fale com a recepção pelo WhatsApp (11) 99999-9999, de segunda a sexta, das 8h às 20h.
+   ⏱ 24s
+📋 lead: {"nome":null,"ja_treina":true,"status":"pediu_humano"}
+📅 agendamentos: []
+📌 eventos: lead_novo, pediu_humano, aviso_equipe
+
+===== 08 Sem interesse =====
+👤 Oi
+🤖 Oii, tudo bem? Aqui é a assistente virtual da CT Orange, a maior academia da região, com mais de 1.200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração.
+🤖 Você já treina ou vai começar agora?
+   ⏱ 23s
+👤 Na verdade não tenho interesse, cliquei sem querer. Obrigado
+🤖 Imagina, sem problema! Obrigado pelo contato e qualquer coisa estamos por aqui. Tenha um ótimo dia!
+   ⏱ 21s
+📋 lead: {"nome":null,"ja_treina":null,"status":"perdido"}
+📅 agendamentos: []
+📌 eventos: lead_novo, sem_interesse

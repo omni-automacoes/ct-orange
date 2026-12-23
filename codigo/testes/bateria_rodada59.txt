@@ -1,0 +1,19 @@
+
+===== 15. Tudo numa mensagem — ✅ ok — nota null =====
+👤 Oi, sou a Carla, já treino e quero a diária grátis na segunda às 8h
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 Anotado, Carla! Passei para a equipe sua preferência: segunda-feira, 30/11, às 08h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Carla","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 30/11, 08:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 23. Preço e estrutura — ✅ ok — nota null =====
+👤 Oi, quanto custa o plano? e o que tem na academia?
+🤖 Oii, tudo bem? A CT Orange é a maior academia aqui da nossa região, são mais de 1200 m² para treinar com qualidade, sem aglomeração e com equipamentos de última geração
+🤖 O plano anual sai a partir de R$ 169,90, treinando 3x na semana. Os demais valores e condições são apresentados na recepção, no dia da visita.
+
+A estrutura é voltada para musculação e cardio completo, com esteiras, elípticos, bikes e simulador de escada.
+🤖 Você já treina ou irá iniciar?
+📋 {"nome":null,"ja_treina":null,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+RESUMO rodada 59: 2/2 cenários sem falha nas verificações automáticas | nota média da avaliadora: NaN

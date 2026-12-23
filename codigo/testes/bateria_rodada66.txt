@@ -1,0 +1,11 @@
+
+===== 15. Tudo numa mensagem — ✅ ok — nota 8.5 =====
+👤 Oi, sou a Carla, já treino e quero a diária grátis na segunda às 8h
+🤖 Anotado, Carla! Passei para a equipe sua preferência: segunda-feira, 14/12, às 8h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (a diária é para maiores de 18 anos).
+📋 {"nome":"Carla","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 14/12, 08:00 solicitado"]
+   💬 Não ficou claro se a Carla já foi qualificada como maior de 18; a assistente informou a regra em vez de perguntar ou confirmar, o que é aceitável, mas soa como aviso solto no final
+   💬 Pulou o cumprimento natural inicial e foi direto ao ponto; ficou um pouco formal/robótico para uma primeira resposta
+   💬 Despejou endereço, link, documento e regra de idade numa só mensagem, o que deixa a resposta um pouco carregada; o endereço não foi pedido
+   💬 Não mencionou que a confirmação pode demorar, já que são quase 2h da manhã, mas isso é menor
+
+RESUMO rodada 66: 1/1 cenários sem falha nas verificações automáticas | nota média da avaliadora: 8.5
