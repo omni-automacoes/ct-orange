@@ -27,9 +27,9 @@ Painel do cliente: leads, conversas, agendamentos, base de conhecimento e config
 | Enviar mensagem | `🟢CT Orange \| WhatsApp - Enviar Mensagem` (`6naJpuS8tloL0U5X`) |
 | Notificar equipe | `🟢CT Orange \| Operação - Notificar Equipe` (`uhe9CrSfyMSXSwST`) |
 | Lembretes e follow-ups | `🟢CT Orange \| Comercial - Lembretes e Follow-ups` (`7oZ4qpZxP8pj7XTt`) |
-| Painel novo (site estático) | pasta `painel-site/` (ou `painel-site.zip`) para subir no subdomínio; instruções em `painel-site/LEIA-ME.txt` |
-| Painel antigo (provisório) | https://n8n.omniautomacoes.com.br/webhook/ct-orange-painel (workflow `Suw3pepDQKBUGX9l`) — desativar depois que o novo estiver no ar |
-| Prévia do painel novo (dados de teste) | https://n8n.omniautomacoes.com.br/webhook/cto-preview-painel-9q4 (workflow temporário `na2Pufw9EpyG1lg0`) |
+| Painel de atendimento | **https://ct-orange.vercel.app** (Vercel, publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`) |
+| Painel antigo (desativado em 23/12/2026) | workflow `Suw3pepDQKBUGX9l` no N8N, inativo |
+| Prévia temporária do painel (desativada) | workflow `na2Pufw9EpyG1lg0`, inativo |
 | Login do painel (teste) | arquivo `ACESSO-PAINEL.txt` nesta pasta |
 | Planilha de agendamentos (teste) | https://docs.google.com/spreadsheets/d/1Y7sh7pon5LP7f0cwWSbldVKk82wIsd6hL6wG3u6fa0Q |
 | Erros | caem no workflow "Omni \| Operação - Notificar Erros" (Telegram) |
