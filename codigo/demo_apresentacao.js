@@ -22,6 +22,14 @@ const FOTOS = 'https://share.google/nb8TaW7o6E6hQgMut';
 const dataTxt = (iso) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: '2-digit' }).replace(',', ',');
 const horaTxt = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':00', 'h').replace(':', 'h');
 
+// dia da semana falado ("sexta"), saudação do horário e minutos até agora: os textos sempre combinam com as datas
+const diaTxt = (iso) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long' }).replace('-feira', '');
+const maiusc = (s) => s[0].toUpperCase() + s.slice(1);
+const saudacao = (m) => { const h = +new Date(agora - m * 60000).toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }); return h >= 5 && h < 12 ? 'bom dia' : h >= 12 && h < 18 ? 'boa tarde' : 'boa noite'; };
+const minDesde = (iso) => (agora - new Date(iso)) / 60000;
+// próximo dia da semana (0 = domingo) a pelo menos n dias de hoje
+const proximo = (dow, n) => { for (let d = n; ; d++) if (new Date(diaHora(d, 12)).getUTCDay() === dow) return d; };
+
 // L = lead, I = IA, S = mensagem automática (tipo), A = áudio, F = foto
 function conversa(inicioMin, passos) {
   let t = inicioMin; const out = [];
@@ -40,13 +48,14 @@ function conversa(inicioMin, passos) {
 
 function exemplos() {
   const agAna = diaHora(1, 18), agBruno = diaHora(2, 10), agJu = diaHora(0, 19, 30), agMarcos = diaHora(-1, 10);
-  const agFerFaltou = diaHora(-2, 7), agFer = diaHora(3, 9), agDiego = diaHora(5, 7);
+  const agFerFaltou = diaHora(-2, 7), agFer = diaHora(proximo(6, 3), 9), agDiego = diaHora(proximo(1, 3), 7);
+  const posMarcos = minDesde(diaHora(-1, 12)), posFer = minDesde(diaHora(-2, 9));
   return [
     { n: '01', nome: 'Ana Paula', perfil: 'Ana Paula Ribeiro', treina: true, status: 'solicitado', anuncio: true,
       ags: [{ data_hora: agAna, status: 'solicitado' }],
       msgs: conversa(180, [
-        ['L', 'Oi, boa tarde! Vi o anúncio de vocês'],
-        ['I', 'Boa tarde! Que bom ter você por aqui no CT Orange House 😊'], ['I', 'Pra eu te atender melhor, qual é o seu nome?'],
+        ['L', `Oi, ${saudacao(180)}! Vi o anúncio de vocês`],
+        ['I', `${maiusc(saudacao(180))}! Que bom ter você por aqui no CT Orange House 😊`], ['I', 'Pra eu te atender melhor, qual é o seu nome?'],
         ['L', 'Ana Paula'],
         ['I', 'Prazer, Ana Paula! Você já conhece o CT Orange House ou seria a primeira vez?'],
         ['L', 'Nunca fui não. Treino há uns 3 anos numa academia aqui perto, mas está sempre lotada'],
@@ -66,10 +75,10 @@ function exemplos() {
         ['I', 'Oi! Temos planos a partir de R$ 189,90, treinando 3x na semana, ótimos para dar o start nos treinos.'], ['I', 'Pra eu te ajudar melhor, qual é o seu nome?'],
         ['L', 'Bruno. Já treino faz tempo, foco em força'],
         ['I', 'Show, Bruno! Para quem treina força, o CT tem um espaço dedicado ao powerlifting e equipamentos de ponta das marcas Real Leader e Cimerian.'], ['I', 'Que tal vir conhecer o CT pessoalmente, com uma diária grátis?'],
-        ['L', 'Bora. Sexta às 10h'],
+        ['L', `Bora. ${maiusc(diaTxt(agBruno))} às 10h`],
         ['I', `Anotado, Bruno! Passei para a equipe sua preferência: ${dataTxt(agBruno)}, às ${horaTxt(agBruno)}. A Emilly ou a Keyla vai confirmar com você. Endereço: ${END}. Traga documento e roupa de treino (a diária é para maiores de 18 anos).`],
         ['L', 'Fechou 👊'],
-        ['I', 'Combinado, Bruno! Até sexta 💪'],
+        ['I', `Combinado, Bruno! Até ${diaTxt(agBruno)} 💪`],
       ]) },
     { n: '03', nome: 'Juliana', perfil: 'Juliana Costa', treina: false, status: 'agendado', anuncio: true, lembrete: true,
       ags: [{ data_hora: agJu, status: 'agendado', lembrete_enviado_em: min(25) }],
@@ -78,24 +87,24 @@ function exemplos() {
         ['I', 'Oi! Que bom ter você por aqui 😊 Muita gente começa assim, e aqui os professores acompanham de perto desde o primeiro dia.'], ['I', 'Pra eu te chamar do jeito certo, qual é o seu nome?'],
         ['L', 'Juliana'],
         ['I', 'Prazer, Juliana! Nossos professores são formados em Educação Física e todos os alunos recebem o treino no aplicativo do CT, de acordo com o objetivo de cada um.'], ['I', 'Que tal vir conhecer o CT pessoalmente, com uma diária grátis?'],
-        ['L', 'Pode ser na quarta à noite, umas 19h30?'],
+        ['L', `Pode ser ${diaTxt(agJu)} à noite, umas 19h30?`],
         ['I', `Anotado, Juliana! Passei para a equipe sua preferência: ${dataTxt(agJu)}, às ${horaTxt(agJu)}. A Emilly ou a Keyla vai confirmar com você. Endereço: ${END}. Traga documento e roupa de treino (a diária é para maiores de 18 anos).`],
       ]), ...conversa(25, [['S', `Oi, Juliana! Passando para lembrar da sua diária grátis hoje às ${horaTxt(agJu)} aqui no CT Orange House 💪 Te esperamos!`, { tipo: 'lembrete', depois: 0 }],
         ['L', 'Estarei aí! 😊', { depois: 6 }], ['I', 'Que ótimo, Juliana! Ao chegar, é só procurar a recepção. Até mais tarde!']])] },
     { n: '04', nome: 'Marcos', perfil: 'Marcos Oliveira', treina: true, status: 'compareceu', anuncio: false,
-      ags: [{ data_hora: agMarcos, status: 'compareceu', lembrete_enviado_em: min(1700), posvisita_enviado_em: min(1320) }],
+      ags: [{ data_hora: agMarcos, status: 'compareceu', lembrete_enviado_em: diaHora(-1, 7), posvisita_enviado_em: diaHora(-1, 12) }],
       msgs: [...conversa(4400, [
-        ['L', 'Bom dia, vocês abrem cedo?'],
-        ['I', 'Bom dia! Abrimos de segunda a sexta das 5h à meia-noite, e sábado e domingo das 7h às 18h 😊'], ['I', 'Como posso te chamar?'],
+        ['L', `${maiusc(saudacao(4400))}, vocês abrem cedo?`],
+        ['I', `${maiusc(saudacao(4400))}! Abrimos de segunda a sexta das 5h à meia-noite, e sábado e domingo das 7h às 18h 😊`], ['I', 'Como posso te chamar?'],
         ['L', 'Marcos. Treino de manhã antes do trabalho'],
         ['I', 'Perfeito, Marcos! Você vai gostar: ambiente climatizado, estacionamento amplo e máquina de suplementação pré e pós-treino.'], ['I', 'Que tal vir conhecer o CT pessoalmente, com uma diária grátis?'],
-        ['L', 'Pode ser terça às 10h?'],
+        ['L', `Pode ser ${diaTxt(agMarcos)} às 10h?`],
         ['I', `Anotado, Marcos! Passei para a equipe sua preferência: ${dataTxt(agMarcos)}, às ${horaTxt(agMarcos)}. A Emilly ou a Keyla vai confirmar com você. Endereço: ${END}. Traga documento e roupa de treino (a diária é para maiores de 18 anos).`],
-      ]), ...conversa(1320, [['S', 'E aí, Marcos, conseguiu vir treinar ontem? Me conta como foi! 😊', { tipo: 'posvisita', depois: 0 }],
+      ]), ...conversa(posMarcos, [['S', 'E aí, Marcos, conseguiu vir treinar hoje? Me conta como foi! 😊', { tipo: 'posvisita', depois: 0 }],
         ['L', 'Fui sim! Gostei muito da estrutura, os equipamentos são outro nível', { depois: 40 }],
         ['I', 'Que demais, Marcos! Fico muito feliz que você gostou 🧡 A equipe da recepção está à disposição para te apresentar os planos e tirar qualquer dúvida.']])] },
     { n: '05', nome: 'Fernanda', perfil: 'Fernanda Lima', treina: false, status: 'solicitado', anuncio: true,
-      ags: [{ data_hora: agFerFaltou, status: 'faltou', lembrete_enviado_em: min(3100), posvisita_enviado_em: min(2700) }, { data_hora: agFer, status: 'solicitado' }],
+      ags: [{ data_hora: agFerFaltou, status: 'faltou', lembrete_enviado_em: diaHora(-3, 20), posvisita_enviado_em: diaHora(-2, 9) }, { data_hora: agFer, status: 'solicitado' }],
       msgs: [...conversa(5800, [
         ['L', 'Oi, quero começar a treinar para emagrecer'],
         ['I', 'Oi! Que bom ter você por aqui 😊 Qual é o seu nome?'],
@@ -103,15 +112,15 @@ function exemplos() {
         ['I', 'Prazer, Fernanda! Para emagrecer com segurança, o acompanhamento faz toda a diferença: os professores montam o seu treino no aplicativo do CT e acompanham de perto.'], ['I', 'Que tal vir conhecer o CT pessoalmente, com uma diária grátis?'],
         ['L', 'Pode ser às 7h da manhã?'],
         ['I', `Anotado, Fernanda! Passei para a equipe sua preferência: ${dataTxt(agFerFaltou)}, às ${horaTxt(agFerFaltou)}. A Emilly ou a Keyla vai confirmar com você. Endereço: ${END}. Traga documento e roupa de treino (a diária é para maiores de 18 anos).`],
-      ]), ...conversa(2700, [['S', 'E aí, Fernanda, conseguiu vir treinar hoje? Me conta como foi! 😊', { tipo: 'posvisita', depois: 0 }],
+      ]), ...conversa(posFer, [['S', 'E aí, Fernanda, conseguiu vir treinar hoje? Me conta como foi! 😊', { tipo: 'posvisita', depois: 0 }],
         ['L', 'Ai, acabei não conseguindo ir, tive um imprevisto no trabalho 😕', { depois: 90 }],
         ['I', 'Sem problema nenhum, Fernanda, imprevistos acontecem! Quer remarcar a sua diária para outro dia?'],
-        ['L', 'Quero sim! Sábado às 9h'],
+        ['L', `Quero sim! ${maiusc(diaTxt(agFer))} às 9h`],
         ['I', `Sem problema! Anotei a mudança para ${dataTxt(agFer)}, às ${horaTxt(agFer)}. A Emilly ou a Keyla confirma com você.`]])] },
     { n: '06', nome: 'Ricardo', perfil: 'Ricardo Souza', treina: true, status: 'pediu_humano', anuncio: false,
       msgs: conversa(95, [
-        ['L', 'Boa tarde, já sou aluno de vocês e queria cancelar meu plano. Como faço?'],
-        ['I', 'Boa tarde! Que bom ter você por aqui 😊 Já avisei a nossa equipe sobre o seu pedido, e ela vai entrar em contato com você para dar sequência.'],
+        ['L', `${maiusc(saudacao(95))}, já sou aluno de vocês e queria cancelar meu plano. Como faço?`],
+        ['I', `${maiusc(saudacao(95))}! Que bom ter você por aqui 😊 Já avisei a nossa equipe sobre o seu pedido, e ela vai entrar em contato com você para dar sequência.`],
       ]) },
     { n: '07', nome: 'Sandra', perfil: 'Sandra Mendes', treina: null, status: 'pediu_humano', anuncio: true,
       msgs: conversa(35, [
@@ -152,7 +161,7 @@ function exemplos() {
         ['I', 'Aqui você treina em 1.200 m² com equipamentos de ponta, ambiente climatizado e app de treinos. Qual é o seu nome?'],
         ['L', 'Diego. Treino há 5 anos'],
         ['I', 'Prazer, Diego! Com essa experiência, vale você sentir a diferença dos equipamentos Real Leader e Cimerian e do espaço de powerlifting. Que tal vir conhecer o CT com uma diária grátis?'],
-        ['L', 'Segunda às 7h'],
+        ['L', `${maiusc(diaTxt(agDiego))} às 7h`],
         ['I', `Anotado, Diego! Passei para a equipe sua preferência: ${dataTxt(agDiego)}, às ${horaTxt(agDiego)}. A Emilly ou a Keyla vai confirmar com você. Endereço: ${END}. Traga documento e roupa de treino (a diária é para maiores de 18 anos).`],
       ]) },
   ];
@@ -173,7 +182,7 @@ function exemplos() {
       ultima_msg_lead_em: ultLead && ultLead.created_at, ultima_msg_ia_em: ultIa && ultIa.created_at, observacoes: 'EXEMPLO para apresentação',
     });
     for (const m of msgs) m.lead_id = lead.id;
-    await api('POST', 'mensagens', msgs.map((m, i) => ({ lead_id: m.lead_id, direcao: m.direcao, autor: m.autor, tipo: m.tipo, conteudo: m.conteudo, processada: true, created_at: m.created_at, status_envio: m.status_envio || null, wa_message_id: m.direcao === 'saida' ? 'demo_' + e.n + '_' + i : null })));
+    await api('POST', 'mensagens', msgs.map((m, i) => ({ lead_id: m.lead_id, direcao: m.direcao, autor: m.autor, tipo: m.tipo, conteudo: m.conteudo, processada: true, created_at: m.created_at, status_envio: m.status_envio ? (ultLead && m.created_at < ultLead.created_at ? 'lido' : 'entregue') : null, wa_message_id: m.direcao === 'saida' ? 'demo_' + e.n + '_' + i : null })));
     for (const a of e.ags || []) await api('POST', 'agendamentos', { lead_id: lead.id, created_at: msgs[0].created_at, posvisita_enviado_em: null, lembrete_enviado_em: null, ...a, ...(a.status === 'solicitado' || a.status === 'agendado' ? {} : {}) });
     const ia = msgs.filter(m => m.autor === 'ia').length;
     if (ia) await api('POST', 'eventos', Array.from({ length: Math.ceil(ia / 2) }, (_, i) => ({ lead_id: lead.id, tipo: 'ia_uso', created_at: msgs[0].created_at, dados: { modelo: 'claude-haiku-5-5', entrada: 6200 + i * 150, saida: 260 } })));

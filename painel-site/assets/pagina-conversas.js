@@ -275,6 +275,8 @@
           <div class="filtros" id="filtros-lead"></div><div class="lista__itens" id="lista-leads">${carregando}</div></section>
         <section class="chat" id="chat" data-lead="">${chatVazio()}</section><aside class="dados" id="dados" aria-label="Dados do contato"></aside>`;
       const busca = $('#busca-lead'); busca.value = estado.busca; busca.oninput = () => { estado.busca = busca.value; desenharLista(); };
+      // a roda do mouse também anda para os lados nos filtros
+      $('#filtros-lead').addEventListener('wheel', (e) => { const cx = e.currentTarget; if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || cx.scrollWidth <= cx.clientWidth) return; e.preventDefault(); cx.scrollLeft += e.deltaMode ? e.deltaY * 30 : e.deltaY; }, { passive: false });
       $('#filtros-lead').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; estado.filtroLead = estado.filtroLead === b.dataset.f ? 'todos' : b.dataset.f; $('#lista-leads').scrollTop = 0; desenharLista(); };
       $('#lista-leads').onclick = (e) => { const it = e.target.closest('[data-id]'); if (it) location.hash = '#/conversas/' + it.dataset.id; };
       estado.timers.push(setInterval(() => { if (!document.hidden) carregarLeads(); }, CFG.atualizarACada),

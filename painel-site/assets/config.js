@@ -7,9 +7,6 @@ window.CT_CONFIG = {
   // envio de mensagens escritas pela equipe (exige login; o servidor confere a janela de 24h)
   enviarUrl: 'https://n8n.omniautomacoes.com.br/webhook/ct-orange-painel-enviar',
   fuso: 'America/Sao_Paulo',
-  // custo do modelo de IA (US$ por milhão de tokens) — usado na estimativa de custo
-  custoEntrada: 0.10,
-  custoSaida: 0.50,
   // intervalo de atualização automática (ms)
   atualizarACada: 20000
 };

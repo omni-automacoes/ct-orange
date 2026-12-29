@@ -137,7 +137,7 @@
     document.addEventListener('mouseover', (e) => {
       if (!naTela.matches) return;
       const el = e.target.closest('[data-dica]'); if (el === alvo) return;
-      esconder(); if (el) { alvo = el; espera = setTimeout(() => mostrar(el), el.matches('.dica-icone') ? 60 : 450); }
+      esconder(); if (el) { alvo = el; espera = setTimeout(() => mostrar(el), el.matches('.dica-icone, .grafico__col, .barras i') ? 60 : 450); }
     });
     document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-dica]'); if (el && e.target.matches(':focus-visible') && !e.target.matches('select, input, textarea')) mostrar(el); });
     document.addEventListener('focusout', esconder);

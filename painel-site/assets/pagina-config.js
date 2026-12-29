@@ -5,11 +5,11 @@
 
   const ABAS = [
     ['funcionamento', 'Funcionamento', 'relogio'], ['equipe', 'Avisos da equipe', 'sino'], ['lembretes', 'Lembrete e visita', 'agenda'],
-    ['retomada', 'Retomar contato', 'retomar'], ['whatsapp', 'WhatsApp', 'celular'],
+    ['retomada', 'Retomar contato', 'retomar'],
   ];
   const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
-  const CHAVES = ['horario_funcionamento', 'numeros_equipe', 'textos', 'followup_minutos', 'lembrete_horas_antes', 'posvisita_horas_depois', 'janela_envio', 'whatsapp', 'templates'];
-  const PADRAO = { horario_funcionamento: {}, numeros_equipe: [], textos: {}, followup_minutos: [60], lembrete_horas_antes: 3, posvisita_horas_depois: 2, janela_envio: ['08:00', '21:00'], whatsapp: {}, templates: {} };
+  const CHAVES = ['horario_funcionamento', 'numeros_equipe', 'textos', 'followup_minutos', 'lembrete_horas_antes', 'posvisita_horas_depois', 'janela_envio', 'janela_lembretes'];
+  const PADRAO = { horario_funcionamento: {}, numeros_equipe: [], textos: {}, followup_minutos: [60], lembrete_horas_antes: 3, posvisita_horas_depois: 2, janela_envio: ['08:00', '21:00'], janela_lembretes: ['06:00', '23:00'] };
   let aba = 'funcionamento', r = null; // r = rascunho
   const copia = (x) => JSON.parse(JSON.stringify(x));
   const original = (k) => estado.cfg[k] ?? PADRAO[k];
@@ -35,11 +35,25 @@
   const UNID = [[1440, 'dias'], [60, 'horas'], [1, 'minutos']];
   const partes = (min) => { const u = UNID.find(([f]) => min >= f && min % f === 0) || UNID[2]; return [min / u[0], u[0]]; };
 
+  // quando sai a mensagem de uma diária às 21h (a mesma regra do banco: fora do horário, espera a próxima abertura)
+  function exemploVisita() {
+    const min = (h) => +h.slice(0, 2) * 60 + +h.slice(3, 5), [ini, fim] = r.janela_lembretes, h = r.posvisita_horas_depois;
+    if (!ini || !fim || ini >= fim || !(h >= 1 && h <= 24)) return '';
+    const certo = 21 * 60 + h * 60; let dia = Math.floor(certo / 1440), t = certo % 1440; const espera = t < min(ini) || t >= min(fim);
+    if (espera) { if (t >= min(fim)) dia++; t = min(ini); }
+    const hora = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    return `Exemplo: para uma diária às 21:00, a mensagem sai às <strong>${hora(t)}</strong> ${['do mesmo dia', 'do dia seguinte', 'dois dias depois'][dia]}${espera ? `, porque às ${hora(certo % 1440)} o envio já está fechado` : ''}.`;
+  }
+
   // ---------------------------------------------------------------- abas
   const conteudo = {
     funcionamento() {
       const teste = estado.cfg.modo_teste !== false, h = r.horario_funcionamento;
-      return bloco('Envio de mensagens', '', `<div class="estado ${teste ? 'estado--teste' : 'estado--real'}"><div><strong>${teste ? 'Modo de teste' : 'Atendimento real'}</strong><p>${teste ? 'Nada é enviado ao WhatsApp. As conversas ficam só registradas aqui.' : 'A Assistente Virtual está respondendo os leads pelo WhatsApp.'}</p></div><button type="button" class="botao" id="cfg-modo">${teste ? 'Ativar atendimento real' : 'Mudar para teste'}</button></div>`)
+      const modo = (classe, ligado, titulo, texto, itens, botao) => `<article class="modo modo--${classe} ${ligado ? 'modo--ligado' : ''}"><header><h3>${titulo}</h3>${ligado ? '<span class="modo__agora">Ligado agora</span>' : ''}</header>
+          <p>${texto}</p><ul>${itens.map((x) => `<li>${x}</li>`).join('')}</ul>${ligado ? '' : `<button type="button" class="botao" id="cfg-modo">${botao}</button>`}</article>`;
+      return bloco('Envio de mensagens', 'Escolha se as mensagens saem de verdade pelo WhatsApp. A troca vale na hora, para todas as conversas.', `<div class="modos">${
+        modo('real', !teste, 'Atendimento real', 'Para o dia a dia da academia.', ['A Assistente Virtual responde os leads no WhatsApp.', 'Lembretes, retomadas e respostas da equipe chegam para a pessoa.', 'A equipe recebe no WhatsApp os avisos de diária e de quem pediu atendente.'], 'Ativar atendimento real')}${
+        modo('teste', teste, 'Modo de teste', 'Para conferir as respostas sem enviar nada a ninguém.', ['Quem escrever para a academia <strong>fica sem resposta</strong> no WhatsApp.', 'A Assistente continua escrevendo as respostas, mas elas aparecem só neste painel.', 'A equipe não recebe avisos no WhatsApp. Os pedidos ficam só no painel.', 'O que foi escrito durante o teste não é enviado depois.'], 'Mudar para teste')}</div>`)
         + bloco('Horário de funcionamento', 'A Assistente só anota diárias dentro destes horários. Para fechar à meia-noite, use 00:00.', `<div class="horarios">${DIAS.map((d, i) => {
           const f = (h[i + 1] || [])[0]; return `<div class="horario" data-dia="${i + 1}">${chave('', !!f, d)}${f ? `<span class="horario__faixa"><input class="campo__input" type="time" value="${esc(f[0])}" data-p="0" aria-label="${d}, abre às"><span>às</span><input class="campo__input" type="time" value="${esc(f[1])}" data-p="1" aria-label="${d}, fecha às"></span>
             <button type="button" class="botao-icone" data-copiar aria-label="Copiar o horário de ${d} para todos os dias"${dica('Copiar para todos os dias')}>${ic('copiar')}</button>` : '<span class="apagado">Fechado</span>'}</div>`; }).join('')}</div>`);
@@ -49,21 +63,16 @@
         <button type="button" class="botao" id="cfg-add-numero">${ic('mais')}Adicionar número</button>`);
     },
     lembretes() {
-      return bloco('Lembrete da diária', 'Vai para quem está com a diária confirmada.', `<div class="frase"><span>Enviar</span><input class="campo__input" type="number" min="1" max="24" id="cfg-lemb-h" value="${esc(r.lembrete_horas_antes)}" aria-label="Horas antes"><span>horas antes. Diárias bem cedo recebem na noite anterior.</span></div>${editor('txt-lembrete', r.textos.lembrete || '', ['nome', 'quando', 'hora'])}`)
-        + bloco('Depois da visita', 'Pergunta como foi o treino e ajuda a remarcar quem faltou.', `<div class="frase"><span>Enviar</span><input class="campo__input" type="number" min="1" max="24" id="cfg-pos-h" value="${esc(r.posvisita_horas_depois)}" aria-label="Horas depois"><span>horas depois do horário da diária</span></div>${editor('txt-pos', r.textos.posvisita || '', ['nome', 'quando'])}`)
+      return bloco('Horário de envio', 'Lembretes e mensagens depois da visita só saem neste intervalo, entre 6h e 23h. O que cair fora dele espera e sai na próxima abertura.', `<div class="frase"><span>Das</span><input class="campo__input" type="time" min="06:00" max="23:00" id="cfg-lem-0" value="${esc(r.janela_lembretes[0])}" aria-label="Enviar a partir de"><span>às</span><input class="campo__input" type="time" min="06:00" max="23:00" id="cfg-lem-1" value="${esc(r.janela_lembretes[1])}" aria-label="Enviar até"></div>`)
+        + bloco('Lembrete da diária', 'Vai para quem está com a diária confirmada.', `<div class="frase"><span>Enviar</span><input class="campo__input" type="number" min="1" max="24" id="cfg-lemb-h" value="${esc(r.lembrete_horas_antes)}" aria-label="Horas antes"><span>horas antes. Diárias bem cedo recebem na noite anterior.</span></div>${editor('txt-lembrete', r.textos.lembrete || '', ['nome', 'quando', 'hora'])}`)
+        + bloco('Depois da visita', 'Pergunta como foi o treino e ajuda a remarcar quem faltou.', `<div class="frase"><span>Enviar</span><input class="campo__input" type="number" min="1" max="24" id="cfg-pos-h" value="${esc(r.posvisita_horas_depois)}" aria-label="Horas depois"><span>horas depois do horário da diária</span></div><p class="campo__ajuda" id="cfg-pos-ex">${exemploVisita()}</p>${editor('txt-pos', r.textos.posvisita || '', ['nome', 'quando'])}`)
         + avisoModelo();
     },
     retomada() {
       const n = r.followup_minutos.length;
-      return bloco('Horário de envio', 'As mensagens automáticas só saem neste intervalo, para não incomodar de madrugada.', `<div class="frase"><span>Das</span><input class="campo__input" type="time" id="cfg-jan-0" value="${esc(r.janela_envio[0])}" aria-label="Enviar a partir de"><span>às</span><input class="campo__input" type="time" id="cfg-jan-1" value="${esc(r.janela_envio[1])}" aria-label="Enviar até"></div>`)
+      return bloco('Horário de envio', 'As mensagens de retomada só saem neste intervalo. Lembretes e visitas têm o próprio horário, na aba Lembrete e visita.', `<div class="frase"><span>Das</span><input class="campo__input" type="time" id="cfg-jan-0" value="${esc(r.janela_envio[0])}" aria-label="Enviar a partir de"><span>às</span><input class="campo__input" type="time" id="cfg-jan-1" value="${esc(r.janela_envio[1])}" aria-label="Enviar até"></div>`)
         + r.followup_minutos.map((min, i) => { const [v, u] = partes(min); return bloco(`${i + 1}ª mensagem`, i ? '' : 'Vai para quem parou de responder antes de pedir a diária. Se a pessoa responder, a contagem recomeça.', `<div class="frase"><span>Enviar</span><input class="campo__input" type="number" min="1" value="${v}" data-fv="${i}" aria-label="Quantidade"><select class="campo__input" data-fu="${i}" aria-label="Unidade">${UNID.map(([f, nome]) => `<option value="${f}" ${f === u ? 'selected' : ''}>${nome}</option>`).join('')}</select><span>depois da última mensagem da pessoa</span>${n > 1 && i === n - 1 ? `<span class="espaco"></span><button type="button" class="botao botao--pequeno" id="cfg-tirar-f">${ic('lixo')}Remover</button>` : ''}</div>${editor('txt-f' + i, (r.textos.followup || [])[i] || '', ['nome'])}`); }).join('')
         + (n < 3 ? `<button type="button" class="botao" id="cfg-add-f">${ic('mais')}Adicionar mensagem</button>` : '') + avisoModelo();
-    },
-    whatsapp() {
-      const campo = (id, rot, v, ajuda = '', ex = '') => `<label class="campo"><span class="campo__rotulo">${rot}</span><input class="campo__input" id="${id}" value="${esc(v || '')}" placeholder="${ex}" autocomplete="off" spellcheck="false">${ajuda ? `<span class="campo__ajuda">${ajuda}</span>` : ''}</label>`;
-      return `<div class="faixa">${ic('alerta')}<p>Estes dados ligam o painel ao número oficial na Meta. Mude só com a orientação da Omni: um valor errado faz as mensagens pararem de sair.</p></div>`
-        + bloco('Número oficial', '', `<div class="grade2">${campo('wa-id', 'Phone Number ID', r.whatsapp.phone_number_id, 'Identificador do número na Meta. Não é o telefone.')}${campo('wa-versao', 'Versão da API', r.whatsapp.versao_api)}</div>`)
-        + bloco('Modelos aprovados', 'Usados quando já passaram 24 horas da última mensagem da pessoa. O nome precisa ser igual ao da Meta.', `<div class="grade2">${campo('tp-lembrete', 'Lembrete da diária', r.templates.lembrete)}${campo('tp-posvisita', 'Depois da visita', r.templates.posvisita)}${campo('tp-followup', 'Retomar contato', r.templates.followup)}${campo('tp-aviso_equipe', 'Aviso para a equipe', r.templates.aviso_equipe)}</div>`);
     },
   };
   const avisoModelo = () => `<p class="nota">${ic('info')}<span>Estes textos valem até 24 horas depois da última mensagem da pessoa. Passado esse prazo, o WhatsApp só aceita o modelo aprovado na Meta, que tem um texto fixo.</span></p>`;
@@ -75,7 +84,7 @@
       $('#cfg-modo').onclick = async () => {
         const real = estado.cfg.modo_teste !== false;
         if (!(await confirmar(real ? { titulo: 'Ativar o atendimento real?', texto: 'A Assistente Virtual passa a enviar mensagens de verdade pelo WhatsApp para os leads.', botao: 'Ativar' }
-          : { titulo: 'Mudar para o modo de teste?', texto: 'Os leads deixam de receber respostas pelo WhatsApp até o atendimento real ser ativado de novo.', botao: 'Mudar para teste', perigo: true }))) return;
+          : { titulo: 'Mudar para o modo de teste?', texto: 'Os leads ficam sem resposta no WhatsApp, e a equipe sem avisos, até o atendimento real ser ativado de novo.', botao: 'Mudar para teste', perigo: true }))) return;
         try { await tentar(() => API.salvarConfig(sb, [['modo_teste', !real]]), real ? 'Atendimento real ativado' : 'Modo de teste ligado'); } catch { return; }
         estado.cfg.modo_teste = !real; $('#faixa-teste').hidden = real; desenhar();
       };
@@ -93,7 +102,9 @@
     },
     lembretes() {
       $('#cfg-lemb-h').oninput = (e) => { r.lembrete_horas_antes = +e.target.value; marcar(); };
-      $('#cfg-pos-h').oninput = (e) => { r.posvisita_horas_depois = +e.target.value; marcar(); };
+      const exemplo = () => { $('#cfg-pos-ex').innerHTML = exemploVisita(); };
+      $('#cfg-pos-h').oninput = (e) => { r.posvisita_horas_depois = +e.target.value; marcar(); exemplo(); };
+      [0, 1].forEach((i) => ($('#cfg-lem-' + i).oninput = (e) => { r.janela_lembretes[i] = e.target.value; marcar(); exemplo(); }));
       ligarEditor('txt-lembrete', (v) => { r.textos.lembrete = v; }); ligarEditor('txt-pos', (v) => { r.textos.posvisita = v; });
     },
     retomada() {
@@ -107,11 +118,6 @@
       if (t) t.onclick = () => { r.followup_minutos.pop(); r.textos.followup.length = r.followup_minutos.length; marcar(); desenhar(); };
       if (a) a.onclick = () => { r.followup_minutos.push(Math.max(...r.followup_minutos) + 1440); r.textos.followup.push(''); marcar(); desenhar(); $('#txt-f' + (r.followup_minutos.length - 1)).focus(); };
     },
-    whatsapp() {
-      $('#wa-id').oninput = (e) => { r.whatsapp.phone_number_id = e.target.value.trim(); marcar(); };
-      $('#wa-versao').oninput = (e) => { r.whatsapp.versao_api = e.target.value.trim(); marcar(); };
-      ['lembrete', 'posvisita', 'followup', 'aviso_equipe'].forEach((k) => ($('#tp-' + k).oninput = (e) => { r.templates[k] = e.target.value.trim(); marcar(); }));
-    },
   };
 
   // devolve [aba, seletor, mensagem] do primeiro problema
@@ -123,6 +129,10 @@
     const hora = (v) => Number.isInteger(v) && v >= 1 && v <= 24;
     if (!hora(r.lembrete_horas_antes)) return ['lembretes', '#cfg-lemb-h', 'O lembrete precisa ser entre 1 e 24 horas antes.'];
     if (!hora(r.posvisita_horas_depois)) return ['lembretes', '#cfg-pos-h', 'A mensagem depois da visita precisa ser entre 1 e 24 horas depois.'];
+    const [li, lf] = r.janela_lembretes;
+    if (!li || li < '06:00') return ['lembretes', '#cfg-lem-0', 'Lembretes e visitas só podem sair a partir das 6h.'];
+    if (!lf || lf > '23:00') return ['lembretes', '#cfg-lem-1', 'Lembretes e visitas só podem sair até as 23h.'];
+    if (li >= lf) return ['lembretes', '#cfg-lem-1', 'O fim do horário de envio precisa ser depois do começo.'];
     if (!(r.textos.lembrete || '').trim()) return ['lembretes', '#txt-lembrete', 'Escreva o texto do lembrete.'];
     if (!(r.textos.posvisita || '').trim()) return ['lembretes', '#txt-pos', 'Escreva a mensagem depois da visita.'];
     if (!r.janela_envio[0] || !r.janela_envio[1] || r.janela_envio[0] >= r.janela_envio[1]) return ['retomada', '#cfg-jan-1', 'O fim do horário de envio precisa ser depois do começo.'];
@@ -132,8 +142,6 @@
       if (k && m <= r.followup_minutos[k - 1]) return ['retomada', `[data-fv="${k}"]`, `A ${k + 1}ª mensagem precisa sair depois da ${k}ª.`];
       if (!((r.textos.followup || [])[k] || '').trim()) return ['retomada', '#txt-f' + k, `Escreva o texto da ${k + 1}ª mensagem.`];
     }
-    if (mudadas().includes('whatsapp') && !/^\d{6,}$/.test(r.whatsapp.phone_number_id || '')) return ['whatsapp', '#wa-id', 'O Phone Number ID tem só números.'];
-    if (mudadas().includes('templates') && ['lembrete', 'posvisita', 'followup', 'aviso_equipe'].some((k) => !r.templates[k])) return ['whatsapp', '#tp-lembrete', 'Preencha o nome dos quatro modelos.'];
     return null;
   }
   async function salvar() {

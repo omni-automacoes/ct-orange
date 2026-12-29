@@ -5,6 +5,11 @@
     if (error) throw new Error(error.message);
     return data;
   };
+  // o Supabase devolve no máximo 1000 linhas por vez: busca as páginas seguintes até acabar
+  const todas = async (consulta) => {
+    const linhas = [];
+    for (let de = 0; ; de += 1000) { const parte = await ok(consulta().range(de, de + 999)); linhas.push(...parte); if (parte.length < 1000) return linhas; }
+  };
 
   g.CTAPI = {
     // ---------- autenticação ----------
@@ -23,13 +28,15 @@
 
     // ---------- visão geral ----------
     resumo: async (sb, desdeISO) => {
-      const [leads, ags, usos] = await Promise.all([
-        ok(sb.from('leads').select('id,status,created_at').gte('created_at', desdeISO)),
-        ok(sb.from('agendamentos').select('id,status,lead_id,created_at').gte('created_at', desdeISO)),
-        ok(sb.from('eventos').select('dados').eq('tipo', 'ia_uso').gte('created_at', desdeISO)),
+      const [leads, ags] = await Promise.all([
+        todas(() => sb.from('leads').select('id,status,ia_ativa,ja_treina,origem,created_at').gte('created_at', desdeISO).order('id')),
+        // diárias pedidas ou marcadas dentro do período
+        todas(() => sb.from('agendamentos').select('id,status,lead_id,data_hora,created_at').or(`created_at.gte.${desdeISO},data_hora.gte.${desdeISO}`).order('id')),
       ]);
-      return { leads, ags, usos };
+      return { leads, ags };
     },
+    // mensagens que os leads mandaram no período (só o horário)
+    movimento: (sb, desdeISO) => todas(() => sb.from('mensagens').select('id,created_at').eq('direcao', 'entrada').gte('created_at', desdeISO).order('id')),
     proximosAgendamentos: (sb, limite = 6) => ok(
       sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone)')
         .in('status', ['solicitado', 'agendado']).gte('data_hora', new Date(Date.now() - 3600000).toISOString())

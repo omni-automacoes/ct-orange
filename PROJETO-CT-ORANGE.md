@@ -12,7 +12,7 @@ Lead (anúncio Meta) → WhatsApp Cloud API → N8N "Receber Mensagens"
         → banco valida a ação (horário de funcionamento, data futura); se falhar, a IA refaz a resposta antes de enviar
    → N8N "Enviar Mensagem" (uma por vez, na ordem) → registra tudo no Supabase
    → N8N "Notificar Equipe" (WhatsApp da equipe + planilha Google) quando agenda, remarca, cancela ou pede humano
-N8N "Lembretes e Follow-ups" (a cada 10 min): lembrete do agendamento, pós-visita e follow-ups (1h, 20h, 3 dias)
+N8N "Lembretes e Follow-ups" (a cada 10 min): lembrete do agendamento e pós-visita (só das 6h às 23h, chave `janela_lembretes`) e follow-ups (1h, 20h, 3 dias; das 8h às 21h, chave `janela_envio`)
 Painel do cliente: leads, conversas, agendamentos, base de conhecimento e configurações
 ```
 
@@ -57,7 +57,7 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 
    O aviso à equipe usa template porque a equipe não conversa com o número. Para evitar esse custo, a equipe pode mandar um "oi" ao número uma vez por dia (abre a janela), ou trocar o aviso para o WhatsApp de automação da Omni.
 3. **Painel → Configurações**
-   - WhatsApp: Phone Number ID.
+   - WhatsApp (Phone Number ID e nomes dos modelos): só no banco, tabela `configuracoes`, chaves `whatsapp` e `templates`; não aparece no painel.
    - Avisos: números da equipe e ID da planilha real (pode reaproveitar a de teste).
    - Avisos: trocar os 2 números provisórios (do Rodrigo, para teste) pelos WhatsApps da Emilly e da Keyla.
    - **Base de conhecimento**: completa com os dados reais (endereço, horário, preço, estrutura e diária).
