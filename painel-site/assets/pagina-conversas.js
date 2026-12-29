@@ -237,7 +237,7 @@
   function desenharDados() {
     const el = $('#dados'); if (!el || !atual || !$('#app').classList.contains('com-dados')) return;
     const { lead, ags } = atual, ms = restante(lead);
-    if (!mudou(el, [lead.id, lead.nome, lead.status, lead.ia_ativa, lead.ja_treina, prazo(ms), ms > 0, ags.map((a) => a.id + a.status).join()].join('|'))) return;
+    if (!mudou(el, [lead.id, lead.nome, lead.status, lead.ia_ativa, lead.ja_treina, prazo(ms), ms > 0, ags.map((a) => a.id + a.status + a.pessoas).join()].join('|'))) return;
     const opcoes = Object.keys(STATUS).filter((s) => !['remarcado', 'cancelado'].includes(s)).map((s) => `<option value="${s}" ${s === lead.status ? 'selected' : ''}>${STATUS[s]}</option>`).join('');
     const linha = (r, v) => `<div class="dado"><dt>${r}</dt><dd>${v}</dd></div>`;
     el.innerHTML = `<header class="dados__topo"><button type="button" class="botao-icone" id="bt-fechar-dados" aria-label="Fechar dados do contato">${ic('x')}</button><h2>Dados do contato</h2></header>
@@ -247,7 +247,7 @@
         <section><h3>Atendimento</h3>
           <label class="campo"><span class="campo__rotulo">Etapa${iDica('Muda sozinha durante o atendimento. Altere só para corrigir.')}</span><select class="campo__input" id="dado-status">${opcoes}</select></label>
           <dl>${linha('Responder pelo painel', ms > 0 ? `até ${fmtHora(Date.now() + ms)} <small>(${prazo(ms)})</small>` : 'Bloqueado, passou de 24h')}</dl></section>
-        <section><h3>Day Pass</h3>${ags.length ? ags.map((a) => `<div class="dados__diaria"><span>${esc(fmtDataHora(a.data_hora))}</span>${seletorDiaria(a, lead.id)}</div>`).join('') : '<p class="apagado">Ainda não pediu o Day Pass.</p>'}</section>
+        <section><h3>Day Pass</h3>${ags.length ? ags.map((a) => `<div class="dados__diaria"><span>${esc(fmtDataHora(a.data_hora))}${a.pessoas > 1 ? ` · ${a.pessoas} pessoas` : ''}</span>${seletorDiaria(a, lead.id)}</div>`).join('') : '<p class="apagado">Ainda não pediu o Day Pass.</p>'}</section>
         <section><h3>Sobre a pessoa</h3><dl>
           ${linha('Nome no WhatsApp', esc(lead.nome_whatsapp || 'Não informado'))}
           ${linha('Treino', lead.ja_treina === true ? 'Já treina' : lead.ja_treina === false ? 'Vai começar' : 'Não informado')}

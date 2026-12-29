@@ -1,0 +1,12 @@
+
+===== 18. Cancelar sem ter agendamento — ✅ ok — nota null =====
+👤 oi
+🤖 Oi, tudo bem? Que bom ter você aqui no CT Orange House 😊
+🤖 Como posso te chamar?
+👤 quero cancelar minha diária
+🤖 Entendi! Mas não encontrei nenhum Day Pass marcado neste número. Ele pode ter sido agendado por outro telefone; nesse caso, a equipe consegue te ajudar.
+🤖 Quer que eu anote um dia para você conhecer o CT? Posso te agendar hoje ou amanhã?
+📋 {"nome":null,"ja_treina":null,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+RESUMO rodada 85: 1/1 cenários sem falha nas verificações automáticas | nota média da avaliadora: NaN

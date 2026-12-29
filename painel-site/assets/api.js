@@ -2,6 +2,7 @@
 (function (g) {
   const ok = async (p) => {
     const { data, error } = await p;
+    if (error && /horario_lotado/.test(error.message)) throw new Error('esse horário já está completo na agenda.');
     if (error) throw new Error(error.message);
     return data;
   };
@@ -63,7 +64,7 @@
     ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,autor,tipo,conteudo,status_envio,created_at').order('id', { ascending: false }).limit(600)),
     lead: async (sb, id) => (await ok(sb.from('leads').select('*').eq('id', id)))[0],
     mensagens: (sb, leadId) => ok(sb.from('mensagens').select('id,direcao,autor,tipo,conteudo,status_envio,erro,created_at').eq('lead_id', leadId).order('id')),
-    agendamentosDoLead: (sb, leadId) => ok(sb.from('agendamentos').select('id,data_hora,status,created_at').eq('lead_id', leadId).order('created_at', { ascending: false })),
+    agendamentosDoLead: (sb, leadId) => ok(sb.from('agendamentos').select('id,data_hora,status,pessoas,created_at').eq('lead_id', leadId).order('created_at', { ascending: false })),
     atualizarLead: (sb, id, campos) => ok(sb.from('leads').update(campos).eq('id', id).select('id')),
 
     // mensagem escrita pela equipe: passa pelo N8N, que confere o login e a janela de 24h antes de enviar
@@ -83,14 +84,21 @@
 
     // ---------- agendamentos ----------
     agendamentos: (sb, filtro) => {
-      let q = sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)');
+      let q = sb.from('agendamentos').select('id,data_hora,status,pessoas,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)');
       if (filtro === 'proximos') q = q.in('status', ['solicitado', 'agendado']).gte('data_hora', new Date(Date.now() - 6 * 3600000).toISOString()).order('data_hora');
       else if (filtro === 'passados') q = q.lt('data_hora', new Date().toISOString()).gte('data_hora', new Date(Date.now() - 14 * 86400000).toISOString()).order('data_hora', { ascending: false });
       else q = q.order('data_hora', { ascending: false }).limit(300);
       return ok(q);
     },
+    // tudo que aparece na agenda entre duas datas (cancelados e remarcados não ocupam horário)
+    agendaEntre: (sb, de, ate) => ok(sb.from('agendamentos').select('id,data_hora,status,pessoas,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)')
+      .in('status', ['solicitado', 'agendado', 'compareceu', 'faltou']).gte('data_hora', de).lt('data_hora', ate).order('data_hora')),
+    // horários bloqueados pela equipe (vagas vazio = horário inteiro)
+    bloqueiosEntre: (sb, de, ate) => ok(sb.from('bloqueios').select('id,inicio,fim,vagas,motivo').lt('inicio', ate).gt('fim', de).order('inicio')),
+    criarBloqueio: (sb, b) => ok(sb.from('bloqueios').insert(b).select('id')),
+    apagarBloqueio: (sb, id) => ok(sb.from('bloqueios').delete().eq('id', id)),
     // pedidos cuja data passou sem ninguém confirmar
-    diariasVencidas: (sb) => ok(sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)')
+    diariasVencidas: (sb) => ok(sb.from('agendamentos').select('id,data_hora,status,pessoas,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)')
       .eq('status', 'solicitado').lt('data_hora', new Date(Date.now() - 6 * 3600000).toISOString()).order('data_hora', { ascending: false }).limit(50)),
     atualizarAgendamento: (sb, id, status) => ok(sb.from('agendamentos').update({ status }).eq('id', id).select('id')),
 

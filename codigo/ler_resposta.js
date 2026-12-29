@@ -13,7 +13,7 @@ return [{ json: {
   acoes: {
     nome: a.nome || null,
     ja_treina: typeof a.ja_treina === 'boolean' ? a.ja_treina : null,
-    agendar: a.agendar_data_hora ? { data_hora: a.agendar_data_hora } : null,
+    agendar: a.agendar_data_hora ? { data_hora: a.agendar_data_hora, pessoas: Number.isInteger(a.agendar_pessoas) && a.agendar_pessoas > 0 ? a.agendar_pessoas : null } : null,
     cancelar_agendamento: !!a.cancelar_agendamento,
     pedir_humano: !!a.pedir_humano,
     sem_interesse: !!a.sem_interesse,

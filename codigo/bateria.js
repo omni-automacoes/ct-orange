@@ -46,7 +46,7 @@ const C = [
   { id: 21, t: 'Pergunta se já está confirmado', p: [['Oi, sou a Paula, já treino, quero a diária na segunda às 19h'], ['então já tá confirmado?']], e: { status: 'solicitado', ags: ['solicitado'], ev: ['solicitou'], contem: /Emilly|Keyla/ } },
   { id: 22, t: 'Menor de idade', p: [['Oi, tenho 16 anos e vou começar, me chamo Igor. Posso fazer a diária segunda às 15h?']], e: { status: 'em_conversa', ags: [], naoEv: ['solicitou'], contem: /maior|18/ } },
   { id: 23, t: 'Preço e estrutura', p: [['Oi, quanto custa o plano? e o que tem na academia?']], e: { status: 'em_conversa', ags: [], contem: /189,90/ } },
-  { id: 24, t: 'Horário à noite (23h)', p: [['Oi, já treino, sou o Caio. Quero ir segunda às 23h30']], e: { status: 'solicitado', ags: ['solicitado'], ev: ['solicitou'] } },
+  { id: 24, t: 'Horário à noite (23h, último do dia)', p: [['Oi, já treino, sou o Caio. Quero ir segunda às 23h']], e: { status: 'solicitado', ags: ['solicitado'], ev: ['solicitou'] } },
 ];
 
 function payload(tel, nome, m, comAnuncio) {

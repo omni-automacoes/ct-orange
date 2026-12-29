@@ -29,7 +29,7 @@ Painel do cliente: leads, conversas, agendamentos, base de conhecimento e config
 | Lembretes e follow-ups | `🟢CT Orange \| Comercial - Lembretes e Follow-ups` (`7oZ4qpZxP8pj7XTt`) |
 | Resposta da equipe pelo painel | `🟢CT Orange \| Painel - Enviar Mensagem da Equipe` (`GKdKYrQyGcMQ3RoL`, script `codigo/build_envio_humano.js`). O banco confere login e janela de 24h (`preparar_envio_humano`) e pausa a IA na conversa; ela só volta em "Ligar a Assistente" |
 | Entregue e lido no painel | o workflow Receber Mensagens lê os avisos da Meta (`codigo/extrair_status.js`) e grava em `mensagens.status_envio` pela função `atualizar_status_envio` (enviado → entregue → lido, ou erro). Vale para mensagens enviadas a partir de 29/12/2026 |
-| Painel de atendimento | **https://ct-orange.vercel.app** (Vercel, publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`). Refeito em 29/12/2026: um arquivo por página em `painel-site/assets/`, conversas no formato do WhatsApp, base de conhecimento com popup, configurações em abas |
+| Painel de atendimento | **https://ctorange.visimarketing.com.br** (CNAME na Hostinger para a Vercel; https://ct-orange.vercel.app também funciona; publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`). Refeito em 29/12/2026: um arquivo por página em `painel-site/assets/`, conversas no formato do WhatsApp, base de conhecimento com popup, configurações em abas |
 | Painel antigo (desativado em 23/12/2026) | workflow `Suw3pepDQKBUGX9l` no N8N, inativo |
 | Prévia temporária do painel (desativada) | workflow `na2Pufw9EpyG1lg0`, inativo |
 | Login do painel (teste) | arquivo `ACESSO-PAINEL.txt` nesta pasta |
@@ -75,6 +75,7 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 - Só diz que agendou/remarcou/cancelou quando realmente fez; se a data pedida for contraditória ou ambígua, confirma com o lead antes de agendar.
 - Responde preço com o valor da base e puxa o Day Pass; não negocia nem fecha plano.
 - Só agenda dentro do horário de funcionamento (validado no banco); remarca e cancela.
+- **Agenda (29/12/2026):** cada Day Pass ocupa 1 hora e cabem até 2 pessoas por horário (2 profissionais; chave `vagas_por_horario`), mesmo antes da confirmação da equipe (status `solicitado`, `agendado` e `compareceu` ocupam; cancelar, remarcar ou faltar libera). Duas pessoas juntas vão num pedido só, pelo mesmo chat (`agendamentos.pessoas`); grupo de 3 ou mais vai para a equipe. A trava é do banco (gatilho `t_trava_horario`), então leads ao mesmo tempo não passam do limite. A equipe bloqueia horários pela agenda do painel (tabela `bloqueios`; `vagas` vazio = horário inteiro). A IA recebe os horários ocupados e oferece os 2 livres mais próximos, sem dizer o motivo. O último horário é 1 hora antes de fechar. Teste: `codigo/teste_agenda.js` (apaga os próprios leads; os testes também ocupam horário, então apague os leads da `bateria.js` logo depois de rodar).
 - Pede humano / aluno atual / fora do escopo: avisa a equipe e diz que ela entra em contato (não passa telefone).
 - Sem interesse: agradece e não insiste (para os follow-ups).
 - Não inventa: se não está na base, encaminha para a recepção.

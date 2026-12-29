@@ -8,6 +8,15 @@ const notificar = (r2 && r2.notificar) || r1.notificar || null;
 const agendamento = (r2 && r2.agendamento) || r1.agendamento || null;
 
 let mensagens = [...resp.mensagens];
+
+// Garantia: se nem a resposta corrigida conseguiu anotar (ex.: outro lead pegou o horário no mesmo instante),
+// a mensagem "Anotado" não pode sair, porque nada foi gravado
+if (r2 && r2.ok === false && (resp.acoes || {}).agendar) {
+  const semNome = (r2.erros || []).some(e => /nome da pessoa/i.test(e));
+  mensagens = [semNome ? 'Pra eu passar para a equipe, qual é o seu nome?'
+    : r2.sugestao ? `Esse horário não está disponível para o Day Pass. Tenho livre: ${r2.sugestao}. Qual fica melhor para você?`
+    : 'Esse horário não está disponível para o Day Pass. Qual outro dia e horário ficam bons para você?'];
+}
 // (a abertura fixa foi removida em 27/11/2026: a IA cumprimenta de forma natural)
 
 // Garantia: nunca repetir a pergunta "já treina ou irá iniciar?" se ela já foi feita antes nesta conversa
@@ -54,7 +63,8 @@ if (jaPediuNome && !pedido.nome_lead) {
 // Garantia: não repete uma pergunta que a IA já fez antes (mesmas palavras principais)
 const palavras = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
 const perguntasAntes = (pedido.body.messages || []).filter(m => m.role === 'assistant').flatMap(m => m.content.split(/(?<=[.!?])\s+/)).filter(s => s.trim().endsWith('?')).map(palavras);
-const repetida = (s) => { const w = palavras(s); if (w.length < 3) return false; return perguntasAntes.some(p => w.filter(x => p.includes(x)).length / Math.max(w.length, p.length) >= 0.6); };
+// (perguntas de escolha de dia ou horário não contam: ao trocar de opção elas ficam parecidas)
+const repetida = (s) => { if (/\b\d{1,2}(h|:\d{2}|\/\d{2})|\bqual (deles|dos dois|fica|prefere|voc[êe] prefere|(dia|hor[áa]rio)\b.*(melhor|prefere))/i.test(s)) return false; const w = palavras(s); if (w.length < 3) return false; return perguntasAntes.some(p => w.filter(x => p.includes(x)).length / Math.max(w.length, p.length) >= 0.6); };
 const antesRep = mensagens.join('|');
 mensagens = mensagens.map(m => m.split(/(?<=[.!?])\s+/).filter(s => !(s.trim().endsWith('?') && repetida(s))).join(' ').trim()).filter(Boolean);
 // se a pergunta repetida saiu e a resposta ficou sem pergunta, a conversa avança com o convite
@@ -92,6 +102,9 @@ const artigo = (s) => s.split(' ').map(p => { const n = ARTIGO[p.toLowerCase()] 
 mensagens = mensagens.map(m => m
   .replace(/\b((?:(?:a|da|na) )?(?:uma|sua|a|da|na|outra|essa|esta|nenhuma)) di[áa]ria(?![a-zà-ú])(?: gr[áa]tis)?/gi, (x, art) => artigo(art) + ' Day Pass')
   .replace(/di[áa]ria gr[áa]tis/gi, 'Day Pass').replace(/\bday ?pass\b/gi, 'Day Pass'));
+
+// Garantia: "às 6h", nunca "às 06h"
+mensagens = mensagens.map(m => m.replace(/\b0(\d)h/g, '$1h'));
 
 // Garantia: no máximo 3 balões por resposta; os do meio viram parágrafos de um mesmo balão
 if (mensagens.length > 3) mensagens = [mensagens[0], mensagens.slice(1, -1).join('\n\n'), mensagens[mensagens.length - 1]];

@@ -1,0 +1,20 @@
+
+===== 5. Dia inteiro bloqueado, lead decidindo aos poucos =====
+👤 Sueli quer ir 12/02 (bloqueado)
+🤖 Oi, Sueli! Que bom ter você por aqui 😊
+🤖 Muito bom você estar começando agora! Para sexta, 12/02, infelizmente não tenho mais horário livre. Qual outro dia fica melhor pra você conhecer o CT com um Day Pass, um dia para treinar aqui sem custo?
+   ✅ não gravou
+   ✅ não contou o motivo
+
+👤 Sueli insiste nesse dia, 10h
+🤖 Sueli, nesse dia infelizmente não tenho nenhum horário livre, nem às 10h. Você prefere outro dia? Por exemplo, sábado, 13/02, de manhã?
+   ✅ não gravou
+   ✅ não disse anotado
+   ✅ não contou o motivo
+   ✅ sem convite genérico
+
+👤 Sueli troca para sábado 10h
+🤖 Anotado, Sueli! Passei para a equipe sua preferência: sábado, 13/02, às 10h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+   ✅ gravou
+
+RESUMO rodada 65: tudo certo em 89s

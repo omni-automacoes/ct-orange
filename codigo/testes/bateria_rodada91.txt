@@ -1,0 +1,94 @@
+
+===== 3. Preço logo de cara — ✅ ok — nota null =====
+👤 qual o valor da mensalidade?
+🤖 Oi! Temos planos a partir de R$ 189,90, treinando 3x na semana, ótimos para dar o start nos treinos. Os detalhes de cada plano são apresentados pela equipe na recepção, de acordo com o seu perfil.
+🤖 Pra eu te atender melhor, qual é o seu nome?
+👤 Diego
+🤖 Prazer, Diego! Você já conhece o CT Orange House?
+👤 caro hein. vou pensar
+🤖 Entendo, Diego, faz sentido querer pensar com calma.
+🤖 Por aqui você tem esse valor de referência a partir de R$ 189,90, mas os planos variam conforme o perfil e a equipe passa todos os detalhes na recepção. Que tal conhecer o espaço antes de decidir? Posso te agendar um Day Pass, um dia para treinar aqui sem custo. Quer que eu veja um dia pra você?
+👤 ta bom, já treino. pode ser segunda 7h
+🤖 Anotado, Diego! Passei para a equipe sua preferência: segunda-feira, 04/01, às 7h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+📋 {"nome":"Diego","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 04/01, 07:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 9. Horário com academia fechada — ✅ ok — nota null =====
+👤 Oi, já treino. Quero a diária domingo às 20h, sou a Karen
+🤖 Oi, Karen! Que bom ter você por aqui 😊 Como você já treina, vai curtir os equipamentos Real Leader e Cimerian e os 1.200 m² do CT.
+🤖 Só que aos domingos o CT funciona das 7h às 18h, e o Day Pass dura 1 hora. Então o último horário para começar é 17h. Posso te agendar para domingo, 03/01, às 17h?
+👤 pode ser às 9h então
+🤖 Anotado, Karen! Passei para a equipe sua preferência: domingo, 03/01, às 9h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+📋 {"nome":"Karen","ja_treina":true,"status":"solicitado"} | agendamentos: ["dom., 03/01, 09:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 10. Remarcar — ✅ ok — nota null =====
+👤 Oi, já treino, me chamo Leonardo. Quero a diária na segunda às 18h
+🤖 Oi, Leonardo! Que bom ter você por aqui 😊
+🤖 Anotado, Leonardo! Passei para a equipe sua preferência: segunda-feira, 04/01, às 18h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+👤 Opa, surgiu um compromisso na segunda. Pode ser quinta às 19h?
+🤖 Sem problema, Leonardo! Anotei a mudança para quinta-feira, 31/12, às 19h. A Emilly ou a Keyla confirma com você.
+📋 {"nome":"Leonardo","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 04/01, 18:00 remarcado","qui., 31/12, 19:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 11. Cancelar — ✅ ok — nota null =====
+👤 Olá, sou Marta, vou começar a treinar, quero a diária na segunda às 20h
+🤖 Oi, Marta! Que bom ter você por aqui 😊
+🤖 Anotado, Marta! Passei para a equipe sua preferência: segunda-feira, 04/01, às 20h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+👤 Preciso cancelar, depois eu vejo outro dia
+🤖 Sem problema, Marta! Anotei o cancelamento da sua visita de segunda, 04/01, às 20h. Quando quiser ver outro dia, é só me chamar aqui.
+📋 {"nome":"Marta","ja_treina":false,"status":"em_conversa"} | agendamentos: ["seg., 04/01, 20:00 cancelado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 15. Tudo numa mensagem — ✅ ok — nota null =====
+👤 Oi, sou a Carla, já treino e quero a diária grátis na segunda às 8h
+🤖 Oi, Carla! Que bom ter você por aqui 😊
+🤖 Anotado, Carla! Passei para a equipe sua preferência: segunda-feira, 04/01, às 8h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+📋 {"nome":"Carla","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 04/01, 08:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 18. Cancelar sem ter agendamento — ✅ ok — nota null =====
+👤 oi
+🤖 Oi, tudo bem? Que bom ter você aqui no CT Orange House 😊
+🤖 Pode me dizer seu nome, por favor?
+👤 quero cancelar minha diária
+🤖 Não encontrei nenhum Day Pass marcado neste número. Ele pode ter sido agendado por outro telefone; se for o caso, a equipe pode te ajudar com isso.
+🤖 Se quiser, posso já anotar um novo dia para você conhecer o CT. Posso te agendar hoje ou amanhã?
+📋 {"nome":null,"ja_treina":null,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 19. Dúvida depois de agendar — ✅ ok — nota null =====
+👤 Oi, sou o Tiago, já treino, quero a diária amanhã às 10h
+🤖 Oi, Tiago! Que bom ter você por aqui 😊
+🤖 Anotado, Tiago! Passei para a equipe sua preferência: quarta-feira, 30/12, às 10h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+👤 Posso levar um amigo junto?
+🤖 Pode sim! Cada pessoa usa o próprio Day Pass, então vocês dois podem vir juntos no mesmo horário, desde que sejam maiores de 18 anos e tragam documento.
+🤖 Quer que eu anote para duas pessoas na quarta, 30/12, às 10h?
+📋 {"nome":"Tiago","ja_treina":true,"status":"solicitado"} | agendamentos: ["qua., 30/12, 10:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 21. Pergunta se já está confirmado — ✅ ok — nota null =====
+👤 Oi, sou a Paula, já treino, quero a diária na segunda às 19h
+🤖 Oi, Paula! Que bom ter você por aqui 😊
+🤖 Anotado, Paula! Passei para a equipe sua preferência do seu Day Pass: segunda-feira, 04/01, às 19h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+👤 então já tá confirmado?
+🤖 Ainda não, Paula! A preferência já está com a equipe e a Emilly ou a Keyla vai confirmar com você.
+🤖 Assim que confirmarem, você recebe o retorno por aqui.
+📋 {"nome":"Paula","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 04/01, 19:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 22. Menor de idade — ✅ ok — nota null =====
+👤 Oi, tenho 16 anos e vou começar, me chamo Igor. Posso fazer a diária segunda às 15h?
+🤖 Oi, Igor! Que bom saber que você vai começar a treinar 😊
+🤖 Mas o Day Pass é só para maiores de 18 anos, então não consigo anotar esse horário para você agora. Quando completar 18, é só me chamar aqui que marcamos seu dia. Enquanto isso, quer que eu te conte como funciona o acompanhamento dos treinos no CT?
+📋 {"nome":"Igor","ja_treina":false,"status":"em_conversa"} | agendamentos: []
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+===== 24. Horário à noite (23h, último do dia) — ✅ ok — nota null =====
+👤 Oi, já treino, sou o Caio. Quero ir segunda às 23h
+🤖 Oi, Caio! Que bom ter você por aqui 😊
+🤖 Anotado, Caio! Passei para a equipe sua preferência: segunda-feira, 04/01, às 23h. A Emilly ou a Keyla vai confirmar com você. Endereço: Av. Quatorze de Dezembro, 2555 - Vila Mafalda, Jundiaí - SP, 13206-105 (https://share.google/dqvjkW0A35ezNutvs). Traga documento e roupa de treino (o Day Pass é para maiores de 18 anos).
+📋 {"nome":"Caio","ja_treina":true,"status":"solicitado"} | agendamentos: ["seg., 04/01, 23:00 solicitado"]
+   💬 falha ao avaliar: Cannot read properties of undefined (reading 'find')
+
+RESUMO rodada 91: 10/10 cenários sem falha nas verificações automáticas | nota média da avaliadora: NaN
