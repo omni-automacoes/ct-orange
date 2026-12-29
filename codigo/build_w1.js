@@ -20,6 +20,9 @@ const nodes = [
   { id: 'wpost', name: 'Webhook (mensagens)', type: 'n8n-nodes-base.webhook', typeVersion: 2, position: [0, 0], webhookId: PATH + '-post',
     parameters: { httpMethod: 'POST', path: PATH, responseMode: 'onReceived', options: {} } },
   L.code('Extrair mensagens', 'extrair.js', [220, 0]),
+  // avisos de entregue/lido das mensagens enviadas (tiques do painel)
+  L.code('Extrair status', 'extrair_status.js', [220, 240]),
+  L.rpc('Atualizar status', 'atualizar_status_envio', '{ p: $json }', [440, 240], { continueOnFail: true }),
   L.rpc('Registrar entrada', 'registrar_mensagem_entrada', '{ p: $json }', [440, 0]),
   L.iff('Mensagem nova?', '$json.duplicada === false', [660, 0]),
   L.iff('Tem mídia?', "['audio','imagem'].includes($('Extrair mensagens').item.json.tipo)", [880, 0]),
@@ -50,7 +53,7 @@ const nodes = [
 ];
 const connections = L.conn([
   ['Webhook (verificação)', 'Responder verificação'],
-  ['Webhook (mensagens)', 'Extrair mensagens'], ['Extrair mensagens', 'Registrar entrada'], ['Registrar entrada', 'Mensagem nova?'],
+  ['Webhook (mensagens)', 'Extrair mensagens'], ['Webhook (mensagens)', 'Extrair status'], ['Extrair status', 'Atualizar status'], ['Extrair mensagens', 'Registrar entrada'], ['Registrar entrada', 'Mensagem nova?'],
   ['Mensagem nova?', 'Tem mídia?'],
   ['Tem mídia?', 'Link direto?', 0], ['Tem mídia?', 'Esperar mais mensagens', 1],
   ['Link direto?', 'Baixar (link)', 0], ['Link direto?', 'URL da mídia (Meta)', 1], ['URL da mídia (Meta)', 'Baixar (Meta)'],

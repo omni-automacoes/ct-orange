@@ -4,12 +4,7 @@ PAINEL CT ORANGE HOUSE — COMO PUBLICAR
 1. No painel da hospedagem, crie o subdomínio (ex.: painel.seudominio.com.br).
 2. Envie TODO o conteúdo desta pasta para a pasta raiz do subdomínio, mantendo a estrutura:
       index.html
-      assets/estilo.css
-      assets/app.js
-      assets/api.js
-      assets/config.js
-      assets/logo-ct.png
-      assets/favicon.png
+      assets/   (a pasta inteira)
    (Este LEIA-ME não precisa ser enviado.)
 3. Ative o SSL (https) do subdomínio — o login exige https.
 4. Abra o endereço e entre com o mesmo e-mail e senha do painel atual.
@@ -26,6 +21,9 @@ SEGURANÇA
 
 ATUALIZAÇÕES
 - Visual: assets/estilo.css
-- Telas e comportamento: assets/app.js
+- Login, menu e troca de páginas: assets/app.js
+- Peças comuns (avisos, popup, ícones, dicas): assets/nucleo.js
+- Uma página por arquivo: assets/pagina-visao.js, pagina-conversas.js, pagina-agenda.js, pagina-base.js, pagina-config.js
+- Ao publicar mudanças, aumente o número "?v=" no index.html para o navegador não usar a versão antiga
 - Consultas ao banco: assets/api.js
 - Endereço do Supabase / atualização automática: assets/config.js

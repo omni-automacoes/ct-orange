@@ -27,8 +27,9 @@ Painel do cliente: leads, conversas, agendamentos, base de conhecimento e config
 | Enviar mensagem | `🟢CT Orange \| WhatsApp - Enviar Mensagem` (`6naJpuS8tloL0U5X`) |
 | Notificar equipe | `🟢CT Orange \| Operação - Notificar Equipe` (`uhe9CrSfyMSXSwST`) |
 | Lembretes e follow-ups | `🟢CT Orange \| Comercial - Lembretes e Follow-ups` (`7oZ4qpZxP8pj7XTt`) |
-| Resposta da equipe pelo painel | `🟢CT Orange \| Painel - Enviar Mensagem da Equipe` (`GKdKYrQyGcMQ3RoL`, script `codigo/build_envio_humano.js`). O banco confere login e janela de 24h (`preparar_envio_humano`) e pausa a IA na conversa; ela só volta em "Reativar IA" |
-| Painel de atendimento | **https://ct-orange.vercel.app** (Vercel, publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`) |
+| Resposta da equipe pelo painel | `🟢CT Orange \| Painel - Enviar Mensagem da Equipe` (`GKdKYrQyGcMQ3RoL`, script `codigo/build_envio_humano.js`). O banco confere login e janela de 24h (`preparar_envio_humano`) e pausa a IA na conversa; ela só volta em "Ligar a Assistente" |
+| Entregue e lido no painel | o workflow Receber Mensagens lê os avisos da Meta (`codigo/extrair_status.js`) e grava em `mensagens.status_envio` pela função `atualizar_status_envio` (enviado → entregue → lido, ou erro). Vale para mensagens enviadas a partir de 29/12/2026 |
+| Painel de atendimento | **https://ct-orange.vercel.app** (Vercel, publicado do GitHub omni-automacoes/ct-orange, pasta `painel-site/`; configuração em `vercel.json`). Refeito em 29/12/2026: um arquivo por página em `painel-site/assets/`, conversas no formato do WhatsApp, base de conhecimento com popup, configurações em abas |
 | Painel antigo (desativado em 23/12/2026) | workflow `Suw3pepDQKBUGX9l` no N8N, inativo |
 | Prévia temporária do painel (desativada) | workflow `na2Pufw9EpyG1lg0`, inativo |
 | Login do painel (teste) | arquivo `ACESSO-PAINEL.txt` nesta pasta |
@@ -83,7 +84,7 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 
 - IA (Claude Haiku 5.5): **~US$ 0,0006 por resposta**. Uma conversa completa sai por menos de US$ 0,005. Com 300 leads/mês, menos de US$ 2.
 - Transcrição de áudio: centavos por mês.
-- Supabase: plano gratuito. N8N: instância da Omni. Painel: servido pelo N8N.
+- Supabase: plano gratuito. N8N: instância da Omni. Painel: Vercel, a partir do GitHub.
 - Meta: respostas dentro de 24h são grátis; leads de anúncio têm janela grátis de 72h. Pagos: templates fora da janela (lembrete, follow-up 3, avisos à equipe). Conferir a tabela da Meta para o Brasil.
 
 ## 6. Testes realizados
@@ -91,6 +92,7 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 - Banco: registro e deduplicação de mensagens, contexto, validação de horário (passado, madrugada, dia fechado), agendar, remarcar, cancelar, pedir humano, rotinas (lembrete, pós-visita, follow-ups 1 e 2, "sem resposta"), segurança (anônimo bloqueado, cadastro público desligado).
 - N8N: envio simulado e envio real com token inválido (erro registrado sem quebrar); planilha Google; verificação do webhook da Meta; agrupamento de mensagens; ordem das mensagens; correção automática quando o banco recusa o agendamento; rotinas sem repetição.
 - Painel: 14 testes de dados/permissões, todas as abas, layout de celular.
+- Painel novo (29/12/2026): cerca de 70 verificações de tela com dados fictícios (login, conversas, base, configurações, agenda), larguras de 360 a 1920 px, e o fluxo real de envio e resposta com contatos fictícios.
 - Bateria final: 16 cenários + 2 refeitos (resultados em `codigo/testes/`), todos com comportamento correto.
 - 20/11: 10 baterias completas de 20 cenários (rodadas 45, 47–55; a 46 foi anulada por reaproveitar telefones). Últimas 6 rodadas: 20/20 sem falha, nota 8,2–8,4. Corrigido no caminho: IA às vezes ficava sem resposta (limite de tokens 2000 → 8000), confirmação que terminava em pergunta, pergunta "já treina?" repetida, >3 balões, insistir na diária quando pedem humano.
 

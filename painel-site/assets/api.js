@@ -34,17 +34,26 @@
       sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone)')
         .in('status', ['solicitado', 'agendado']).gte('data_hora', new Date(Date.now() - 3600000).toISOString())
         .order('data_hora').limit(limite)),
+    // esperando a equipe: pediu atendente e ainda não foi respondido, ou respondeu enquanto a IA está pausada
     precisamAtencao: async (sb) => {
-      const [humanos, falhas] = await Promise.all([
-        ok(sb.from('leads').select('id,nome,nome_whatsapp,telefone,updated_at').eq('status', 'pediu_humano').order('updated_at', { ascending: false }).limit(8)),
-        ok(sb.from('mensagens').select('id,lead_id,created_at,leads(nome,nome_whatsapp,telefone)').eq('status_envio', 'erro').gte('created_at', new Date(Date.now() - 3 * 86400000).toISOString()).order('id', { ascending: false }).limit(8)),
+      const campos = 'id,nome,nome_whatsapp,telefone,status,ia_ativa,ultima_msg_lead_em,ultima_msg_ia_em';
+      const [humanos, pausados, falhas] = await Promise.all([
+        ok(sb.from('leads').select(campos).eq('status', 'pediu_humano').limit(200)),
+        ok(sb.from('leads').select(campos).eq('ia_ativa', false).limit(200)),
+        ok(sb.from('mensagens').select('id,lead_id,created_at,leads(nome,nome_whatsapp,telefone)').eq('status_envio', 'erro').gte('created_at', new Date(Date.now() - 3 * 86400000).toISOString()).order('id', { ascending: false }).limit(20)),
       ]);
-      return { humanos, falhas };
+      const esperando = [...humanos, ...pausados.filter((l) => l.status !== 'pediu_humano')].filter(g.CTAPI.esperaEquipe)
+        .sort((a, b) => new Date(b.ultima_msg_lead_em || 0) - new Date(a.ultima_msg_lead_em || 0));
+      return { esperando, falhas };
+    },
+    esperaEquipe: (l) => {
+      const leadPorUltimo = new Date(l.ultima_msg_lead_em || 0) > new Date(l.ultima_msg_ia_em || 0);
+      return l.status === 'pediu_humano' ? l.ia_ativa || leadPorUltimo : !l.ia_ativa && leadPorUltimo;
     },
 
     // ---------- conversas ----------
     leads: (sb) => ok(sb.from('leads').select('*').order('updated_at', { ascending: false }).limit(1000)),
-    ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,autor,tipo,conteudo,created_at').order('id', { ascending: false }).limit(600)),
+    ultimasMensagens: (sb) => ok(sb.from('mensagens').select('lead_id,direcao,autor,tipo,conteudo,status_envio,created_at').order('id', { ascending: false }).limit(600)),
     lead: async (sb, id) => (await ok(sb.from('leads').select('*').eq('id', id)))[0],
     mensagens: (sb, leadId) => ok(sb.from('mensagens').select('id,direcao,autor,tipo,conteudo,status_envio,erro,created_at').eq('lead_id', leadId).order('id')),
     agendamentosDoLead: (sb, leadId) => ok(sb.from('agendamentos').select('id,data_hora,status,created_at').eq('lead_id', leadId).order('created_at', { ascending: false })),
@@ -73,6 +82,9 @@
       else q = q.order('data_hora', { ascending: false }).limit(300);
       return ok(q);
     },
+    // pedidos cuja data passou sem ninguém confirmar
+    diariasVencidas: (sb) => ok(sb.from('agendamentos').select('id,data_hora,status,lead_id,leads(nome,nome_whatsapp,telefone,ja_treina)')
+      .eq('status', 'solicitado').lt('data_hora', new Date(Date.now() - 6 * 3600000).toISOString()).order('data_hora', { ascending: false }).limit(50)),
     atualizarAgendamento: (sb, id, status) => ok(sb.from('agendamentos').update({ status }).eq('id', id).select('id')),
 
     // ---------- base de conhecimento ----------
