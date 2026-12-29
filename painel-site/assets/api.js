@@ -30,7 +30,7 @@
     resumo: async (sb, desdeISO) => {
       const [leads, ags] = await Promise.all([
         todas(() => sb.from('leads').select('id,status,ia_ativa,ja_treina,origem,created_at').gte('created_at', desdeISO).order('id')),
-        // diárias pedidas ou marcadas dentro do período
+        // Day Passes pedidos ou marcados dentro do período
         todas(() => sb.from('agendamentos').select('id,status,lead_id,data_hora,created_at').or(`created_at.gte.${desdeISO},data_hora.gte.${desdeISO}`).order('id')),
       ]);
       return { leads, ags };

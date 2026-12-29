@@ -7,10 +7,10 @@
   const FILTROS = [
     ['todos', 'Tudo', ''],
     ['equipe', 'Esperando a equipe', 'Pediram um atendente ou responderam enquanto a Assistente Virtual está pausada.'],
-    ['solicitado', 'Aguardando', 'Pediram a diária e ainda não foram confirmados.'],
-    ['agendado', 'Confirmados', 'Diárias já confirmadas pela equipe.'],
-    ['em_conversa', 'Em conversa', 'Conversando com a Assistente Virtual, ainda sem pedido de diária.'],
-    ['compareceu', 'Compareceram', 'Já vieram fazer a diária.'],
+    ['solicitado', 'Aguardando', 'Pediram o Day Pass e ainda não foram confirmados.'],
+    ['agendado', 'Confirmados', 'Day Passes já confirmados pela equipe.'],
+    ['em_conversa', 'Em conversa', 'Conversando com a Assistente Virtual, ainda sem pedido de Day Pass.'],
+    ['compareceu', 'Compareceram', 'Já vieram usar o Day Pass.'],
     ['sem_resposta', 'Sem resposta', 'Pararam de responder, mesmo depois das mensagens de retomada.'],
     ['perdido', 'Sem interesse', 'Disseram que não têm interesse.'],
   ];
@@ -152,7 +152,7 @@
     const ag = ags.find((a) => ['solicitado', 'agendado'].includes(a.status));
     if (!mudou(el, [lead.nome, lead.nome_whatsapp, lead.ia_ativa, ag && ag.id + ag.status + ag.data_hora].join('|'))) return;
     el.innerHTML = `<button type="button" class="botao-icone chat__voltar" id="bt-voltar" aria-label="Voltar para as conversas">${ic('voltar')}</button>
-      <button type="button" class="chat__pessoa" id="bt-pessoa" aria-label="Dados de ${esc(nomeLead(lead))}">${avatar(lead)}<span><strong>${esc(nomeLead(lead))}</strong><small>${ag ? `Diária ${esc(fmtDataHora(ag.data_hora))}, ${ag.status === 'agendado' ? 'confirmada' : 'aguardando confirmação'}` : esc(tel(lead.telefone))}</small></span></button>
+      <button type="button" class="chat__pessoa" id="bt-pessoa" aria-label="Dados de ${esc(nomeLead(lead))}">${avatar(lead)}<span><strong>${esc(nomeLead(lead))}</strong><small>${ag ? `Day Pass ${esc(fmtDataHora(ag.data_hora))}, ${ag.status === 'agendado' ? 'confirmado' : 'aguardando confirmação'}` : esc(tel(lead.telefone))}</small></span></button>
       ${chave('bt-ia', lead.ia_ativa, '<span class="chat__ia-longo">Assistente </span>IA', dica(lead.ia_ativa ? 'A Assistente Virtual está respondendo. Desligue para a equipe assumir.' : 'A Assistente Virtual está pausada nesta conversa. Ligue para ela voltar a responder.') )}
       <button type="button" class="botao-icone" id="bt-dados" aria-label="Dados do contato"${dica('Dados do contato')}>${ic('info')}</button>`;
     $('#bt-voltar').onclick = () => { location.hash = '#/conversas'; };
@@ -247,7 +247,7 @@
         <section><h3>Atendimento</h3>
           <label class="campo"><span class="campo__rotulo">Etapa${iDica('Muda sozinha durante o atendimento. Altere só para corrigir.')}</span><select class="campo__input" id="dado-status">${opcoes}</select></label>
           <dl>${linha('Responder pelo painel', ms > 0 ? `até ${fmtHora(Date.now() + ms)} <small>(${prazo(ms)})</small>` : 'Bloqueado, passou de 24h')}</dl></section>
-        <section><h3>Diárias</h3>${ags.length ? ags.map((a) => `<div class="dados__diaria"><span>${esc(fmtDataHora(a.data_hora))}</span>${seletorDiaria(a, lead.id)}</div>`).join('') : '<p class="apagado">Ainda não pediu a diária.</p>'}</section>
+        <section><h3>Day Pass</h3>${ags.length ? ags.map((a) => `<div class="dados__diaria"><span>${esc(fmtDataHora(a.data_hora))}</span>${seletorDiaria(a, lead.id)}</div>`).join('') : '<p class="apagado">Ainda não pediu o Day Pass.</p>'}</section>
         <section><h3>Sobre a pessoa</h3><dl>
           ${linha('Nome no WhatsApp', esc(lead.nome_whatsapp || 'Não informado'))}
           ${linha('Treino', lead.ja_treina === true ? 'Já treina' : lead.ja_treina === false ? 'Vai começar' : 'Não informado')}

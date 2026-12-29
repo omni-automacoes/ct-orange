@@ -89,8 +89,8 @@
     const kpi = (rot, val, sub, ajuda, v = '') => `<div class="kpi"><span class="kpi__rotulo">${rot}${iDica(ajuda)}</span><span class="kpi__valor"><strong>${val}</strong>${v}</span><span class="kpi__sub">${sub}</span></div>`;
 
     const conversaram = leads.filter((l) => l.status !== 'novo').length;
-    const etapas = [['Leads', 'Leads', leads.length, 'não conversou', 'não conversaram'], ['Conversaram', 'Conversaram', conversaram, 'não pediu diária', 'não pediram diária'],
-      ['Pediram diária', 'Pediram diária', h.novosPediram, 'ainda não veio', 'ainda não vieram'], ['Compareceram', 'Vieram', h.novosVieram]];
+    const etapas = [['Leads', 'Leads', leads.length, 'não conversou', 'não conversaram'], ['Conversaram', 'Conversaram', conversaram, 'não pediu Day Pass', 'não pediram Day Pass'],
+      ['Pediram Day Pass', 'Pediram Day Pass', h.novosPediram, 'ainda não veio', 'ainda não vieram'], ['Compareceram', 'Vieram', h.novosVieram]];
     const atencao = [
       ...at.esperando.map((l) => ({ l, id: l.id, sub: l.status === 'pediu_humano' && l.ia_ativa ? 'Pediu um atendente' : 'Respondeu e espera a equipe', quando: l.ultima_msg_lead_em })),
       ...at.falhas.map((f) => ({ l: f.leads, id: f.lead_id, sub: 'Mensagem não entregue', quando: f.created_at, falha: true })),
@@ -99,10 +99,10 @@
     // movimento no tempo
     const fs = fatias(ini), porFatia = (lista) => fs.map((f) => lista.filter(entre('created_at', f.de, f.ate)).length);
     const sLeads = porFatia(leads), sPed = porFatia(h.pedidos);
-    const un = { Leads: ['lead', 'leads'], Pedidos: ['pedido de diária', 'pedidos de diária'], Mensagens: ['mensagem', 'mensagens'] };
+    const un = { Leads: ['lead', 'leads'], Pedidos: ['pedido de Day Pass', 'pedidos de Day Pass'], Mensagens: ['mensagem', 'mensagens'] };
     const unidade = (s, n) => plural(n, ...un[s[0]]);
     const tMov = { 1: 'Movimento de hoje', 90: 'Movimento por semana' }[p] || 'Movimento por dia';
-    const movimento = leads.length + h.pedidos.length ? colunas(fs.map((f) => [f.curto, f.completo]), [['Leads', 'cor-a', sLeads], ['Pedidos', 'cor-b', sPed]], `${tMov}: leads que chegaram e pedidos de diária`, unidade) : vazio('conversas', 'Nenhum lead chegou neste período.');
+    const movimento = leads.length + h.pedidos.length ? colunas(fs.map((f) => [f.curto, f.completo]), [['Leads', 'cor-a', sLeads], ['Pedidos', 'cor-b', sPed]], `${tMov}: leads que chegaram e pedidos de Day Pass`, unidade) : vazio('conversas', 'Nenhum lead chegou neste período.');
 
     // horários em que as pessoas escrevem
     const recebidas = msgs, porHora = Array(24).fill(0);
@@ -116,19 +116,19 @@
     const html = `
       <section class="bloco kpis" aria-label="Números do período">
         ${kpi('Leads novos', leads.length, p === 1 ? 'hoje' : `${(leads.length / p).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} por dia`, 'Pessoas que mandaram a primeira mensagem no período.', varia(leads.length, a.leads.length))}
-        ${kpi('Pediram diária', h.pediram, aConfirmar ? `<a href="#/agenda" class="link">${aConfirmar} para confirmar</a>` : 'nenhuma para confirmar', 'Leads que passaram dia e horário para a diária.', varia(h.pediram, a.pediram))}
-        ${kpi('Conversão', conv + '%', 'dos leads pediram diária', 'Quantos dos leads novos pediram a diária grátis.', a.leads.length >= 5 ? varia(conv, pct(a.novosPediram, a.leads.length), ' pts') : '')}
-        ${kpi('Compareceram', h.vieram, h.vieram + h.faltaram ? `${pct(h.vieram, h.vieram + h.faltaram)}% de presença, ${plural(h.faltaram, 'falta', 'faltas')}` : 'nenhuma presença registrada', 'Diárias do período marcadas como Compareceu. A presença considera só quem veio ou faltou.', varia(h.vieram, a.vieram))}
+        ${kpi('Pediram Day Pass', h.pediram, aConfirmar ? `<a href="#/agenda" class="link">${aConfirmar} para confirmar</a>` : 'nenhum para confirmar', 'Leads que passaram dia e horário para o Day Pass.', varia(h.pediram, a.pediram))}
+        ${kpi('Conversão', conv + '%', 'dos leads pediram Day Pass', 'Quantos dos leads novos pediram o Day Pass.', a.leads.length >= 5 ? varia(conv, pct(a.novosPediram, a.leads.length), ' pts') : '')}
+        ${kpi('Compareceram', h.vieram, h.vieram + h.faltaram ? `${pct(h.vieram, h.vieram + h.faltaram)}% de presença, ${plural(h.faltaram, 'falta', 'faltas')}` : 'nenhuma presença registrada', 'Day Passes do período marcados como Compareceu. A presença considera só quem veio ou faltou.', varia(h.vieram, a.vieram))}
       </section>
       <div class="inicio">
-        ${cartao('l3', 'Próximas diárias', '', prox.length ? `<ul class="linhas">${prox.map((x) => `<li><a class="linha" href="#/conversas/${esc(x.lead_id)}">
+        ${cartao('l3', 'Próximos Day Passes', '', prox.length ? `<ul class="linhas">${prox.map((x) => `<li><a class="linha" href="#/conversas/${esc(x.lead_id)}">
             <span class="linha__data"><strong>${fmtHora(x.data_hora)}</strong><small>${/^(Hoje|Amanhã)$/.test(fmtDia(x.data_hora)) ? fmtDia(x.data_hora) : esc(fmt(x.data_hora, { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', ''))}</small></span>
-            <span class="linha__nome">${esc(nomeLead(x.leads))}</span>${selo(x.status, true)}</a></li>`).join('')}</ul>` : vazio('agenda', 'Nenhuma diária marcada para os próximos dias.'), '<a class="link" href="#/agenda">Ver todas</a>')}
+            <span class="linha__nome">${esc(nomeLead(x.leads))}</span>${selo(x.status, true)}</a></li>`).join('')}</ul>` : vazio('agenda', 'Nenhum Day Pass marcado para os próximos dias.'), '<a class="link" href="#/agenda">Ver todos</a>')}
         ${cartao('l3', 'Esperando a equipe', 'Quem pediu um atendente, quem respondeu com a Assistente pausada e mensagens que não foram entregues.', atencao.length ? `<ul class="linhas">${atencao.slice(0, 5).map((x) => `<li><a class="linha" href="#/conversas/${esc(x.id)}">${avatar(x.l)}
             <span class="linha__nome">${esc(nomeLead(x.l))}<small class="${x.falha ? 'erro' : ''}">${x.sub}</small></span><time>${esc(fmtLista(x.quando))}</time></a></li>`).join('')}</ul>` : vazio('check', 'Ninguém esperando. Tudo respondido.'), atencao.length > 5 ? `<a class="link" href="#/conversas">Ver ${atencao.length}</a>` : '')}
-        ${cartao('l4', tMov, '', movimento, '<ul class="legenda"><li class="cor-a">Leads</li><li class="cor-b">Pedidos de diária</li></ul>')}
+        ${cartao('l4', tMov, '', movimento, '<ul class="legenda"><li class="cor-a">Leads</li><li class="cor-b">Pedidos de Day Pass</li></ul>')}
         ${cartao('l2', 'Etapa dos leads', 'Em que ponto está hoje cada lead que chegou no período.', leads.length ? barras(situacao, leads.length) : nada)}
-        ${cartao('l6', 'Do primeiro contato à visita', 'Acompanha as pessoas que chegaram no período escolhido, da primeira mensagem até a diária.', leads.length ? funil(etapas) : nada)}
+        ${cartao('l6', 'Do primeiro contato à visita', 'Acompanha as pessoas que chegaram no período escolhido, da primeira mensagem até o Day Pass.', leads.length ? funil(etapas) : nada)}
         ${cartao('l3', 'Horários mais movimentados', 'Mensagens que os leads mandaram em cada hora do dia, somando o período.', recebidas.length ? `<p class="destaque">Pico das <strong>${pico}h às ${pico + 1}h</strong></p>` + colunas(porHora.map((_, i) => [i % 6 ? '' : i + 'h', `Das ${i}h às ${i + 1}h`]), [['Mensagens', 'cor-b', porHora]], 'Mensagens recebidas por hora do dia', unidade) : vazio('relogio', 'Nenhuma mensagem recebida neste período.'))}
         ${cartao('l3', 'Quem são os leads', '', leads.length ? `<h3>De onde vieram</h3>${barras([['Anúncio', conta((l) => l.origem)], ['Mensagem direta', conta((l) => !l.origem)]], leads.length)}<h3>Experiência com treino</h3>${barras([['Já treina', conta((l) => l.ja_treina === true)], ['Vai começar', conta((l) => l.ja_treina === false)], ['Não informou', conta((l) => l.ja_treina == null)]], leads.length)}` : nada)}
       </div>`;

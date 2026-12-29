@@ -16,19 +16,19 @@ if (jaPerguntou) {
   const fechouAntes = pedido.tem_agendamento || ['solicitado', 'agendado', 'compareceu', 'perdido', 'pediu_humano'].includes(pedido.lead_status);
   // a pergunta repetida é só retirada (o roteiro de consultora segue para a próxima etapa por conta própria)
   const historicoIA = (pedido.body.messages || []).filter(m => m.role === 'assistant').map(m => m.content).join(' ');
-  const jaOfereceu = /di[aá]ria/i.test(historicoIA) || mensagens.some(m => /di[aá]ria/i.test(m));
+  const jaOfereceu = /day ?pass|di[aá]ria/i.test(historicoIA) || mensagens.some(m => /day ?pass|di[aá]ria/i.test(m));
   const troca = [];
   mensagens = mensagens.flatMap(m => /treina ou /i.test(m) && m.length < 120 ? troca : [m]);
   mensagens = mensagens.filter((m, i) => mensagens.indexOf(m) === i);
 }
 
-// Garantia: se a IA ofereceu a diária mas não fez nenhuma pergunta, acrescenta a pergunta de agendamento do cliente
+// Garantia: se a IA ofereceu o Day Pass mas não fez nenhuma pergunta, acrescenta a pergunta de agendamento do cliente
 const acoes = resp.acoes || {};
 const fechou = acoes.agendar || acoes.cancelar_agendamento || acoes.pedir_humano || acoes.sem_interesse || agendamento
   || pedido.tem_agendamento || ['solicitado', 'agendado', 'compareceu', 'perdido', 'pediu_humano'].includes(pedido.lead_status);
-const ofereceu = mensagens.some(m => /di[aá]ria gr[aá]tis/i.test(m));
+const ofereceu = mensagens.some(m => /day ?pass|di[aá]ria gr[aá]tis/i.test(m));
 const temPergunta = mensagens.some(m => m.includes('?'));
-// (não acrescenta quando a IA está recusando a diária, ex.: menor de 18 anos)
+// (não acrescenta quando a IA está recusando o Day Pass, ex.: menor de 18 anos)
 const recusou = mensagens.some(m => /18 anos|maior(es)? de idade|n[ãa]o consigo anotar|n[ãa]o posso anotar/i.test(m));
 if (!fechou && ofereceu && !recusou && !temPergunta && pedido.pergunta_agendar) mensagens.push(pedido.pergunta_agendar);
 
@@ -41,10 +41,10 @@ if (jaSabeTreino) {
   mensagens = mensagens.map(m => m.split(/(?<=[.!?])\s+/).filter(s => !perguntaTreino.test(s.trim())).join(' ').trim()).filter(Boolean);
   tirouPerguntaTreino = mensagens.join('|') !== antes;
   // se a pergunta repetida saiu e a resposta ficou sem pergunta, termina com o convite para conhecer o CT
-  if (tirouPerguntaTreino && !fechou && !recusou && !mensagens.some(m => m.includes('?'))) mensagens.push('Que tal vir conhecer o CT pessoalmente, com uma diária grátis?');
+  if (tirouPerguntaTreino && !fechou && !recusou && !mensagens.some(m => m.includes('?'))) mensagens.push('Que tal vir conhecer o CT pessoalmente, com um Day Pass?');
 }
 
-// Garantia: o nome é pedido no máximo uma vez no começo; depois, só na hora de anotar a diária (mensagem com dia/horário)
+// Garantia: o nome é pedido no máximo uma vez no começo; depois, só na hora de anotar o Day Pass (mensagem com dia/horário)
 const pedeNome = /(seu nome|te chamar|como (eu )?posso te chamar|com quem (eu )?(tenho o prazer de )?fal(o|ar)|com quem estou falando)[^?]*\?$/i;
 const jaPediuNome = (pedido.body.messages || []).some(m => m.role === 'assistant' && /(seu nome|te chamar|com quem (eu )?(tenho o prazer de )?fal(o|ar))/i.test(m.content));
 if (jaPediuNome && !pedido.nome_lead) {
@@ -58,7 +58,7 @@ const repetida = (s) => { const w = palavras(s); if (w.length < 3) return false;
 const antesRep = mensagens.join('|');
 mensagens = mensagens.map(m => m.split(/(?<=[.!?])\s+/).filter(s => !(s.trim().endsWith('?') && repetida(s))).join(' ').trim()).filter(Boolean);
 // se a pergunta repetida saiu e a resposta ficou sem pergunta, a conversa avança com o convite
-if (mensagens.join('|') !== antesRep && !fechou && !recusou && !mensagens.some(m => m.includes('?'))) mensagens.push('Que tal vir conhecer o CT pessoalmente, com uma diária grátis?');
+if (mensagens.join('|') !== antesRep && !fechou && !recusou && !mensagens.some(m => m.includes('?'))) mensagens.push('Que tal vir conhecer o CT pessoalmente, com um Day Pass?');
 
 // Garantia: sem "bem-vindo(a)" (gênero indefinido)
 mensagens = mensagens.map(m => m.replace(/seja (muito )?bem-vindo\(a\) ao CT/gi, 'Que bom ter você aqui no CT').replace(/bem-vindo\(a\)/gi, 'bem-vindo'));
@@ -79,12 +79,19 @@ if (acoes.agendar && agendamento && !mensagens.some(m => /emilly|keyla/i.test(m)
 // Garantia: quando o lead pediu um humano, não empurra o agendamento na mesma resposta
 if (acoes.pedir_humano) mensagens = mensagens.filter(m => m !== pedido.pergunta_agendar);
 
-// Garantia: enquanto a diária não foi pedida, toda resposta termina com uma pergunta que leva a conversa adiante
+// Garantia: enquanto o Day Pass não foi pedido, toda resposta termina com uma pergunta que leva a conversa adiante
 const fechouAgora = fechou || acoes.pedir_humano || acoes.sem_interesse;
 if (!fechouAgora && !recusou && mensagens.length && !mensagens.some(m => m.includes('?'))) {
   const historicoIA2 = (pedido.body.messages || []).filter(m => m.role === 'assistant').map(m => m.content).join(' ');
-  mensagens.push(/conhece o CT/i.test(historicoIA2) ? 'Que tal vir conhecer o CT pessoalmente, com uma diária grátis?' : 'Você já conhece o CT Orange House?');
+  mensagens.push(/conhece o CT/i.test(historicoIA2) ? 'Que tal vir conhecer o CT pessoalmente, com um Day Pass?' : 'Você já conhece o CT Orange House?');
 }
+
+// Garantia: o nome é sempre "Day Pass" (29/12/2026: o CT não usa mais "diária grátis")
+const ARTIGO = { uma: 'um', sua: 'seu', a: 'o', da: 'do', na: 'no', outra: 'outro', essa: 'esse', esta: 'este', nenhuma: 'nenhum' };
+const artigo = (s) => s.split(' ').map(p => { const n = ARTIGO[p.toLowerCase()] || p; return /^[A-Z]/.test(p) ? n[0].toUpperCase() + n.slice(1) : n; }).join(' ');
+mensagens = mensagens.map(m => m
+  .replace(/\b((?:(?:a|da|na) )?(?:uma|sua|a|da|na|outra|essa|esta|nenhuma)) di[áa]ria(?![a-zà-ú])(?: gr[áa]tis)?/gi, (x, art) => artigo(art) + ' Day Pass')
+  .replace(/di[áa]ria gr[áa]tis/gi, 'Day Pass').replace(/\bday ?pass\b/gi, 'Day Pass'));
 
 // Garantia: no máximo 3 balões por resposta; os do meio viram parágrafos de um mesmo balão
 if (mensagens.length > 3) mensagens = [mensagens[0], mensagens.slice(1, -1).join('\n\n'), mensagens[mensagens.length - 1]];

@@ -7,7 +7,7 @@
   const CATEGORIAS = [
     ['Academia', 'Estrutura, endereço, diferenciais e modalidades'],
     ['Planos e preços', 'Valores, planos e formas de pagamento'],
-    ['Diária grátis', 'Regras da diária: o que levar e quem pode usar'],
+    ['Day Pass', 'Regras do Day Pass: o que levar e quem pode usar'],
     ['Horários', 'Feriados e horários especiais'],
     ['Atendimento', 'Contato da recepção e quando passar para uma pessoa'],
     ['Perguntas frequentes', 'Dúvidas que não se encaixam nas outras categorias'],
@@ -18,7 +18,7 @@
   const exemplo = (k) => /\[EXEMPLO\]/i.test(k.conteudo);
 
   async function carregar() {
-    try { itens = await API.base(sb); } catch (e) { const l = $('#base-lista'); if (l) l.innerHTML = vazio('alerta', 'Não foi possível carregar. ' + esc(e.message)); return; }
+    try { itens = (await API.base(sb)).map((k) => (k.categoria === 'Diária grátis' ? { ...k, categoria: 'Day Pass' } : k)); } catch (e) { const l = $('#base-lista'); if (l) l.innerHTML = vazio('alerta', 'Não foi possível carregar. ' + esc(e.message)); return; }
     desenhar();
   }
   function desenhar() {

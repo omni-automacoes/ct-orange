@@ -1,6 +1,6 @@
 # CT Orange House · Assistente Virtual (WhatsApp)
 
-Agente de IA que atende os leads do CT Orange House pelo WhatsApp oficial (Cloud API), agenda a diária grátis e avisa a equipe. Feito pela Omni Automações.
+Agente de IA que atende os leads do CT Orange House pelo WhatsApp oficial (Cloud API), agenda o Day Pass e avisa a equipe. Feito pela Omni Automações.
 
 - **Fluxos:** N8N da Omni (pasta "CT ORANGE"), recriados pelos scripts `codigo/build_*.js`.
 - **Banco:** Supabase, projeto "CT Orange".

@@ -21,10 +21,10 @@
     if (!pend) soPendentes = false;
     const vis = soPendentes ? ags.filter((a) => a.status === 'solicitado') : ags, dias = [];
     for (const a of vis) { const k = chaveDia(a.data_hora); let d = dias.find((x) => x.k === k); if (!d) dias.push(d = { k, d: a.data_hora, itens: [] }); d.itens.push(a); }
-    alvo.innerHTML = `${pend ? `<div class="faixa">${ic('relogio')}<p><strong>${plural(pend, 'diária para confirmar', 'diárias para confirmar')}.</strong> Combine com a pessoa e mude para Confirmado: só quem está confirmado recebe o lembrete.</p><button type="button" class="botao botao--pequeno" id="so-pendentes" aria-pressed="${soPendentes}">${soPendentes ? 'Mostrar todas' : 'Ver só estas'}</button></div>` : ''}
+    alvo.innerHTML = `${pend ? `<div class="faixa">${ic('relogio')}<p><strong>${plural(pend, 'Day Pass para confirmar', 'Day Passes para confirmar')}.</strong> Combine com a pessoa e mude para Confirmado: só quem está confirmado recebe o lembrete.</p><button type="button" class="botao botao--pequeno" id="so-pendentes" aria-pressed="${soPendentes}">${soPendentes ? 'Mostrar todos' : 'Ver só estes'}</button></div>` : ''}
       ${venc.length ? `<section class="bloco vencidas"><header class="bloco__topo"><div><h2>A data passou sem confirmação</h2><p>Chame a pessoa para combinar outro dia. Depois, marque aqui se ela veio, faltou ou cancelou.</p></div></header>${venc.map((a) => linha(a, true)).join('')}</section>` : ''}
       ${dias.length ? `<div class="bloco agenda">${dias.map((d) => `<section><h2>${esc(fmtDia(d.d))}<small>${/^(Hoje|Ontem|Amanhã)$/.test(fmtDia(d.d)) ? d.k.slice(0, 5) : ''}</small></h2>${d.itens.map((a) => linha(a)).join('')}</section>`).join('')}</div>`
-        : `<div class="bloco">${vazio('agenda', filtro === 'proximos' ? 'Nenhuma diária marcada para os próximos dias.' : 'Nenhuma diária neste período.')}</div>`}`;
+        : `<div class="bloco">${vazio('agenda', filtro === 'proximos' ? 'Nenhum Day Pass marcado para os próximos dias.' : 'Nenhum Day Pass neste período.')}</div>`}`;
     const b = $('#so-pendentes'); if (b) b.onclick = () => { soPendentes = !soPendentes; desenhar(); };
     ligarSeletoresDiaria(alvo, () => { if (document.activeElement) document.activeElement.blur(); desenhar(); atualizarAtencao(); });
   }

@@ -1,4 +1,4 @@
-| `ct_aviso_equipe` | Utilidade | Aviso da Assistente Virtual da CT Orange: {{1}}. / Lead: {{2}} / WhatsApp: {{3}} / Quando: {{4}} / Veja a conversa completa no painel de atendimento. || `ct_pos_visita` | Utilidade | Oi, {{1}}! Conseguiu vir fazer a sua diária na CT Orange? Conta pra gente como foi o treino! || `ct_followup` | Marketing | Oi, {{1}}! Sua diária grátis na CT Orange continua disponível. Quer conhecer a academia? É só responder esta mensagem que a gente combina o melhor dia. || `ct_lembrete_diaria` | Utilidade | Oi, {{1}}! Passando para lembrar da sua diária grátis na CT Orange {{2}}. Traga documento e roupa de treino. Te esperamos! 💪 |# CT Orange — Agente de Atendimento IA (WhatsApp)
+# CT Orange — Agente de Atendimento IA (WhatsApp)
 
 Status: **pronto e testado em MODO TESTE** (nada é enviado ao WhatsApp até a configuração da Meta).
 
@@ -46,21 +46,21 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
    - Gerar **token permanente** (usuário do sistema) e colar no N8N, credencial `WhatsApp Cloud API - CT Orange`: valor `Bearer SEU_TOKEN`.
    - Webhook do app: URL `https://n8n.omniautomacoes.com.br/webhook/ct-orange-whatsapp`, token de verificação `ctorange_verifica_2026`, assinar o campo **messages**.
    - Adicionar a forma de pagamento do cliente na conta do WhatsApp.
-2. **Templates** — criados pela API em 08/12/2026 na conta da CT Orange (script `codigo/criar_templates.js`). Usados só fora da janela de 24h:
+2. **Templates** — criados pela API na conta do CT Orange House (script `codigo/criar_templates.js`). Usados só fora da janela de 24h. Em 29/12/2026 foram enviadas para análise as versões com o termo "Day Pass"; até a aprovação, a configuração `templates` usa as antigas (`ct_lembrete_diaria`, `ct_followup`, `ct_pos_visita`):
 
    | Nome | Categoria | Texto |
    |---|---|---|
-   | `ct_lembrete_diaria` | Utilidade | Oi, {{1}}! Lembrete da sua diária grátis na CT Orange: {{2}}. Te esperamos! 💪 |
-   | `ct_followup` | Marketing | Oi, {{1}}! Sua diária grátis na CT Orange continua disponível. Quer agendar? É só responder esta mensagem. |
-   | `ct_pos_visita` | Utilidade | Oi, {{1}}! Conseguiu vir treinar na CT Orange? Conta pra gente como foi! |
-   | `ct_aviso_equipe` | Utilidade | 📢 CT Orange: {{1}}<br>Lead: {{2}}<br>WhatsApp: {{3}}<br>Quando: {{4}} |
+   | `ct_lembrete_day_pass` | Utilidade | Oi, {{1}}! Passando para lembrar do seu Day Pass no CT Orange House {{2}}. Traga documento e roupa de treino. Te esperamos! 💪 |
+   | `ct_followup_day_pass` | Marketing | Oi, {{1}}! Seu Day Pass no CT Orange House continua disponível. Quer conhecer a nossa estrutura? É só responder esta mensagem que a gente combina o melhor dia. |
+   | `ct_pos_visita_day_pass` | Utilidade | Oi, {{1}}! Conseguiu vir usar o seu Day Pass no CT Orange House? Conta pra gente como foi o treino! |
+   | `ct_aviso_equipe` (em uso) | Marketing | Aviso da Assistente Virtual do CT Orange House: {{1}}.<br>Lead: {{2}}<br>WhatsApp: {{3}}<br>Quando: {{4}}<br>Veja a conversa completa no painel de atendimento. |
 
    O aviso à equipe usa template porque a equipe não conversa com o número. Para evitar esse custo, a equipe pode mandar um "oi" ao número uma vez por dia (abre a janela), ou trocar o aviso para o WhatsApp de automação da Omni.
 3. **Painel → Configurações**
    - WhatsApp (Phone Number ID e nomes dos modelos): só no banco, tabela `configuracoes`, chaves `whatsapp` e `templates`; não aparece no painel.
    - Avisos: números da equipe e ID da planilha real (pode reaproveitar a de teste).
    - Avisos: trocar os 2 números provisórios (do Rodrigo, para teste) pelos WhatsApps da Emilly e da Keyla.
-   - **Base de conhecimento**: completa com os dados reais (endereço, horário, preço, estrutura e diária).
+   - **Base de conhecimento**: completa com os dados reais (endereço, horário, preço, estrutura e Day Pass).
 4. **Desligar o modo de teste** (Painel → Configurações → Funcionamento) e rodar a bateria real com 1–2 celulares.
 5. Criar o login definitivo do cliente e trocar a senha do usuário de teste.
 6. No anúncio da Meta, usar o objetivo "mensagens para o WhatsApp" apontando para o número novo.
@@ -69,16 +69,16 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 
 - **Abertura natural (desde 27/11/2026):** não há mais texto fixo. A IA cumprimenta de forma curta e natural, adapta ao que o lead escreveu, apresenta a academia em no máximo uma frase e pergunta se a pessoa já treina ou vai começar. Ajustável em `codigo/montar_pedido.js` (passo 1), publicando com `build_w2.js`.
 - **Fluxo de confirmação (25/11/2026):** a IA só anota dia, horário e nome e avisa a equipe; quem confirma é a **Emilly (diurno)** ou a **Keyla (noturno)**. O pedido nasce como `solicitado` ("Aguardando confirmação") e vira `agendado` ("Confirmado") no botão **Confirmar** do painel (Agendamentos). Lembrete e pós-visita só saem para confirmados.
-- Passo 2 com os textos do cliente (já treina / vai iniciar) → oferece a **diária grátis** → pega dia/horário → pede o nome → "Anotado" numa única mensagem, com endereço, documento/roupa e maiores de 18.
+- Passo 2 com os textos do cliente (já treina / vai iniciar) → oferece o **Day Pass** (o termo "diária grátis" não é mais usado) → pega dia/horário → pede o nome → "Anotado" numa única mensagem, com endereço, documento/roupa e maiores de 18.
 - Preço (21/12/2026): "temos planos a partir de R$ 189,90, treinando 3x na semana, para dar o start nos treinos". O valor vem da base de conhecimento (item "Valores"), editável no painel.
 - Não repete informações já enviadas, faz uma pergunta por vez, varia as palavras.
 - Só diz que agendou/remarcou/cancelou quando realmente fez; se a data pedida for contraditória ou ambígua, confirma com o lead antes de agendar.
-- Responde preço com o valor da base e puxa a diária; não negocia nem fecha plano.
+- Responde preço com o valor da base e puxa o Day Pass; não negocia nem fecha plano.
 - Só agenda dentro do horário de funcionamento (validado no banco); remarca e cancela.
 - Pede humano / aluno atual / fora do escopo: avisa a equipe e diz que ela entra em contato (não passa telefone).
 - Sem interesse: agradece e não insiste (para os follow-ups).
 - Não inventa: se não está na base, encaminha para a recepção.
-- Pós-visita: registra compareceu/faltou; se faltou, remarca; se compareceu, não oferece outra diária.
+- Pós-visita: registra compareceu/faltou; se faltou, remarca; se compareceu, não oferece outro Day Pass.
 
 ## 5. Custos estimados (medidos nos testes)
 
@@ -94,7 +94,7 @@ Credenciais N8N usadas: `Anthropic (OMNI AUTOMAÇÃO)`, `OpenAI - Omni Automaç�
 - Painel: 14 testes de dados/permissões, todas as abas, layout de celular.
 - Painel novo (29/12/2026): cerca de 70 verificações de tela com dados fictícios (login, conversas, base, configurações, agenda), larguras de 360 a 1920 px, e o fluxo real de envio e resposta com contatos fictícios.
 - Bateria final: 16 cenários + 2 refeitos (resultados em `codigo/testes/`), todos com comportamento correto.
-- 20/11: 10 baterias completas de 20 cenários (rodadas 45, 47–55; a 46 foi anulada por reaproveitar telefones). Últimas 6 rodadas: 20/20 sem falha, nota 8,2–8,4. Corrigido no caminho: IA às vezes ficava sem resposta (limite de tokens 2000 → 8000), confirmação que terminava em pergunta, pergunta "já treina?" repetida, >3 balões, insistir na diária quando pedem humano.
+- 20/11: 10 baterias completas de 20 cenários (rodadas 45, 47–55; a 46 foi anulada por reaproveitar telefones). Últimas 6 rodadas: 20/20 sem falha, nota 8,2–8,4. Corrigido no caminho: IA às vezes ficava sem resposta (limite de tokens 2000 → 8000), confirmação que terminava em pergunta, pergunta "já treina?" repetida, >3 balões, insistir no Day Pass quando pedem humano.
 
 ## 7. Limitações conhecidas
 

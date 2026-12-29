@@ -4,15 +4,15 @@
 // Uso: META_TOKEN=... node criar_templates.js
 const WABA = '1494930286100842';
 const G = 'https://graph.facebook.com/v21.0';
+// 29/12/2026: versões com o termo "Day Pass" (as antigas, ct_lembrete_diaria, ct_followup e ct_pos_visita, diziam "diária"; ct_aviso_equipe não cita o termo e continua em uso).
+// Depois de aprovadas, trocar os nomes em configuracoes.templates. Só cria os que ainda não existem na Meta.
 const T = [
-  { name: 'ct_lembrete_diaria', category: 'UTILITY', texto: 'Oi, {{1}}! Passando para lembrar da sua diária grátis na CT Orange {{2}}. Traga documento e roupa de treino. Te esperamos! 💪',
+  { name: 'ct_lembrete_day_pass', category: 'UTILITY', texto: 'Oi, {{1}}! Passando para lembrar do seu Day Pass no CT Orange House {{2}}. Traga documento e roupa de treino. Te esperamos! 💪',
     exemplo: ['Ana', 'hoje às 19:00'] },
-  { name: 'ct_followup', category: 'MARKETING', texto: 'Oi, {{1}}! Sua diária grátis na CT Orange continua disponível. Quer conhecer a academia? É só responder esta mensagem que a gente combina o melhor dia.',
+  { name: 'ct_followup_day_pass', category: 'MARKETING', texto: 'Oi, {{1}}! Seu Day Pass no CT Orange House continua disponível. Quer conhecer a nossa estrutura? É só responder esta mensagem que a gente combina o melhor dia.',
     exemplo: ['Ana'] },
-  { name: 'ct_pos_visita', category: 'UTILITY', texto: 'Oi, {{1}}! Conseguiu vir fazer a sua diária na CT Orange? Conta pra gente como foi o treino!',
+  { name: 'ct_pos_visita_day_pass', category: 'UTILITY', texto: 'Oi, {{1}}! Conseguiu vir usar o seu Day Pass no CT Orange House? Conta pra gente como foi o treino!',
     exemplo: ['Ana'] },
-  { name: 'ct_aviso_equipe', category: 'UTILITY', texto: 'Aviso da Assistente Virtual da CT Orange: {{1}}.\nLead: {{2}}\nWhatsApp: {{3}}\nQuando: {{4}}\nVeja a conversa completa no painel de atendimento.',
-    exemplo: ['Novo pedido de diária (confirmar com o lead)', 'Ana Souza', '+55 12 99999-0000', 'terça-feira, 08/12/2026 às 19:00'] },
 ];
 (async () => {
   for (const t of T) {

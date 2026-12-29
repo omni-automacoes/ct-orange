@@ -54,13 +54,13 @@
   const DICA_DIARIA = {
     solicitado: 'O lead pediu este horário. Combine com ele e mude para Confirmado.',
     agendado: 'Confirmado pela equipe: o lead recebe um lembrete antes e uma mensagem depois da visita.',
-    compareceu: 'O lead veio fazer a diária.', faltou: 'O lead não veio. Se ele responder, a Assistente oferece remarcar.',
-    cancelado: 'Diária cancelada.', remarcado: 'Este horário foi trocado por outro.',
+    compareceu: 'O lead veio usar o Day Pass.', faltou: 'O lead não veio. Se ele responder, a Assistente oferece remarcar.',
+    cancelado: 'Day Pass cancelado.', remarcado: 'Este horário foi trocado por outro.',
   };
   const selo = (s, curto) => `<span class="selo selo--${esc(s)}">${esc((curto ? STATUS_CURTO : STATUS)[s] || s)}</span>`;
-  // seletor de status de uma diária, usado na agenda e nos dados do lead
-  const seletorDiaria = (a, leadId) => `<select class="sel-status selo--${esc(a.status)}" data-diaria="${esc(a.id)}" data-lead="${esc(leadId)}" aria-label="Status da diária"${dica(DICA_DIARIA[a.status] || '')}>${STATUS_DIARIA.map((s) => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${STATUS[s]}</option>`).join('')}</select>`;
-  // salva o status da diária e acompanha no lead
+  // seletor de status de um Day Pass, usado na agenda e nos dados do lead
+  const seletorDiaria = (a, leadId) => `<select class="sel-status selo--${esc(a.status)}" data-diaria="${esc(a.id)}" data-lead="${esc(leadId)}" aria-label="Status do Day Pass"${dica(DICA_DIARIA[a.status] || '')}>${STATUS_DIARIA.map((s) => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${STATUS[s]}</option>`).join('')}</select>`;
+  // salva o status do Day Pass e acompanha no lead
   function ligarSeletoresDiaria(raiz, depois) {
     $$('[data-diaria]', raiz).forEach((s) => (s.onchange = async () => {
       s.disabled = true;
@@ -68,7 +68,7 @@
         await tentar(async () => {
           await API.atualizarAgendamento(sb, s.dataset.diaria, s.value);
           if (['solicitado', 'agendado', 'compareceu', 'faltou'].includes(s.value)) await API.atualizarLead(sb, s.dataset.lead, { status: s.value });
-        }, s.value === 'agendado' ? 'Diária confirmada' : 'Status da diária salvo');
+        }, s.value === 'agendado' ? 'Day Pass confirmado' : 'Status do Day Pass salvo');
       } catch { /* o aviso já apareceu; a tela é redesenhada com o valor salvo */ }
       depois();
     }));

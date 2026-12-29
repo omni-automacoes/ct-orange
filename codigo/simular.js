@@ -15,7 +15,7 @@ function payload(tel, nome, m, comAnuncio) {
   else if (m.audio) msg = { ...base, type: 'audio', audio: { id: 'sim-audio', mime_type: 'audio/ogg; codecs=opus', link: m.audio } };
   else if (m.imagem) msg = { ...base, type: 'image', image: { id: 'sim-img', mime_type: 'image/png', link: m.imagem, caption: m.legenda } };
   else if (m.tipo === 'sticker') msg = { ...base, type: 'sticker', sticker: { id: 'sim-st' } };
-  if (comAnuncio) msg.referral = { source_url: 'https://fb.me/anuncio', source_type: 'ad', source_id: '120200000000000', headline: 'Diária grátis CT Orange', ctwa_clid: 'sim' };
+  if (comAnuncio) msg.referral = { source_url: 'https://fb.me/anuncio', source_type: 'ad', source_id: '120200000000000', headline: 'Day Pass CT Orange', ctwa_clid: 'sim' };
   return { object: 'whatsapp_business_account', entry: [{ id: 'WABA', changes: [{ field: 'messages', value: {
     messaging_product: 'whatsapp', metadata: { display_phone_number: '550000000000', phone_number_id: 'SIM' },
     contacts: [{ profile: { name: nome }, wa_id: tel }], messages: [msg] } }] }] };
